@@ -183,6 +183,156 @@ Use synthetic data during development. Do not upload real client invoices into a
 
 The `.gitignore` file excludes the local environment, database, and uploaded documents from Git.
 
+## Using the Application
+
+### 1. Login
+
+Open the application in your browser:
+
+http://127.0.0.1:8000
+
+Sign in using an existing staff account.
+
+### 2. Dashboard
+
+The dashboard provides an overview of document processing, invoice statuses, approval progress and recent invoices.
+
+Select a client and financial year to view workspace-specific information.
+
+### 3. Upload Invoices
+
+Navigate to Upload Invoices.
+
+Select the client and financial year, choose PDF or image documents, and submit them.
+
+The application supports up to 20 documents per upload batch.
+
+### 4. Process Invoices
+
+Open the Invoice Inbox.
+
+Select an uploaded document and click Extract to process it.
+
+The application extracts invoice information using the configured extraction mode and stores the resulting invoice record.
+
+### 5. Review Invoices
+
+Open the Review Queue to view invoices requiring attention.
+
+Open an invoice to:
+
+- View the original document.
+- Inspect extracted invoice fields.
+- Review GST validation results.
+- Correct supported invoice fields.
+- Save corrections and rerun validation.
+- Approve invoices when validation requirements are satisfied.
+
+### 6. Export Reports
+
+Open Export Center from the dashboard.
+
+Select the client and financial year using the dashboard filters, then choose the required export:
+
+- Purchase Register (CSV)
+- Monthly Purchase Register (CSV)
+- Tally Purchase Vouchers (XML)
+
+Exports follow the application's existing approval and export rules.
+
+## Troubleshooting
+
+### Application does not start
+
+Make sure the virtual environment is activated and dependencies are installed.
+
+```powershell
+.venv\Scripts\Activate.ps1
+pip install -r requirements-dev.txt
+```
+
+Check that the `.env` file exists and contains a valid session secret.
+
+### Port 8000 is already in use
+
+Start the application using another port:
+
+```powershell
+uvicorn app.main:app --reload --port 8001
+```
+
+Then open:
+
+http://127.0.0.1:8001
+
+### OCR is not working
+
+Install Tesseract OCR separately and make sure its executable is available through the system PATH.
+
+Restart the terminal after changing PATH.
+
+The current OCR configuration uses the English language.
+
+### Login fails
+
+Check that:
+
+- The email address is correct.
+- The password is correct.
+- The staff account is active.
+- The account has been assigned to the required client.
+
+The project does not currently provide a complete automated first-client setup flow for fresh installations.
+
+### Invoice extraction fails
+
+Check that:
+
+- The uploaded file is supported.
+- The document contains readable text.
+- Tesseract is installed for scanned documents.
+- The configured Groq API key is valid when using LLM extraction.
+
+OCR results may contain character-recognition errors. Verify important invoice information against the original document, particularly GSTINs.
+
+### Export buttons are disabled
+
+Select a client and financial year in the dashboard filters, then click Apply Filters.
+
+Return to Export Center and select the required download.
+
+### Uploaded documents cannot be found
+
+Check the local storage directory:
+
+```text
+storage/uploads/
+```
+
+Do not delete uploaded documents while the application is in use.
+
+## Uninstalling the Application
+
+1. Stop the running FastAPI server using `Ctrl + C`.
+2. Deactivate the virtual environment:
+
+```powershell
+deactivate
+```
+
+3. Before removing the project, back up the database and uploaded documents.
+
+The important persistent files are:
+
+```text
+storage/gst_inbox.db
+storage/uploads/
+```
+
+4. Once the backup is confirmed, remove the project directory if you no longer need the application.
+
+Deleting the project directory also removes its local database and uploaded documents unless they have been backed up separately.
+
 ## Current Limitations
 
 This project is a development-stage application and should not yet be treated as a fully production-audited accounting system.
