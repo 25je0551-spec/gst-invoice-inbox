@@ -1,0 +1,1386 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Review Invoice | GST Invoice Inbox</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #142b4a;
+            --blue: #2459a6;
+            --background: #f5f7fb;
+            --border: #e5eaf1;
+            --muted: #718096;
+            --text: #172033;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 245px;
+            flex-shrink: 0;
+            background: var(--navy);
+            color: white;
+            padding: 25px 16px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: bold;
+            margin: 0 12px 35px;
+        }
+
+        .brand span {
+            color: #7db4ff;
+        }
+
+        .nav-label {
+            margin: 22px 12px 10px;
+            color: #91a4bd;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 13px 12px;
+            margin-bottom: 5px;
+            border-radius: 7px;
+            color: #dce7f5;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #24466e;
+            color: white;
+        }
+
+        .logout-form {
+            margin-top: auto;
+            padding-top: 25px;
+        }
+
+        .logout-button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 7px;
+            background: #24466e;
+            color: white;
+            text-align: left;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* MAIN */
+
+        .main-area {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .topbar {
+            min-height: 72px;
+            padding: 0 30px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .topbar-title {
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .topbar-subtitle {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .content {
+            max-width: 1600px;
+            margin: auto;
+            padding: 28px;
+        }
+
+        .breadcrumb {
+            margin-bottom: 20px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .breadcrumb a {
+            color: var(--blue);
+            text-decoration: none;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 23px;
+        }
+
+        .page-heading h1 {
+            margin: 0 0 8px;
+            font-size: 25px;
+        }
+
+        .page-heading p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: #fff7ed;
+            color: #9a3412;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .status-approved {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* SUMMARY */
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .summary-card {
+            padding: 17px 19px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .summary-card small {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .summary-card strong {
+            display: block;
+            margin-top: 9px;
+            font-size: 18px;
+            overflow-wrap: anywhere;
+        }
+
+        /* WORKSPACE */
+
+        .workspace {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        .panel {
+            min-width: 0;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .panel-header {
+            min-height: 57px;
+            padding: 17px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .panel-header h3 {
+            margin: 0;
+            font-size: 15px;
+        }
+
+        .panel-header small {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* DOCUMENT PREVIEW */
+
+        .document-container {
+            background: #e9eef5;
+            padding: 12px;
+        }
+
+        iframe,
+        .document-image {
+            display: block;
+            width: 100%;
+            height: 780px;
+            border: none;
+            border-radius: 5px;
+            background: white;
+        }
+
+        .document-image {
+            object-fit: contain;
+        }
+
+        .document-fallback {
+            padding: 50px 20px;
+            background: #f8fafc;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .document-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: var(--blue);
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        /* FORM */
+
+        .form-content {
+            padding: 22px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin: 21px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .section-heading:first-child {
+            margin-top: 0;
+        }
+
+        .section-heading strong {
+            font-size: 13px;
+        }
+
+        .section-heading small {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .field-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .field {
+            min-width: 0;
+            margin-bottom: 3px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #475569;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            min-width: 0;
+            padding: 11px 12px;
+            border: 1px solid #d6deea;
+            border-radius: 7px;
+            background: white;
+            color: var(--text);
+            font: inherit;
+            font-size: 13px;
+            transition: border-color .15s, box-shadow .15s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #4d83cc;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, .10);
+        }
+
+        input::placeholder {
+            color: #a0aaba;
+        }
+
+        .field-hint {
+            display: block;
+            margin-top: 5px;
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        /* VALIDATION */
+
+        .validation-content {
+            padding: 20px;
+        }
+
+        .validation-summary {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .validation-count {
+            padding: 8px 11px;
+            border-radius: 7px;
+            background: #f1f5f9;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .validation-count.failed {
+            color: #991b1b;
+            background: #fee2e2;
+        }
+
+        .validation-count.passed {
+            color: #166534;
+            background: #dcfce7;
+        }
+
+        .validation-item {
+            padding: 14px;
+            margin-bottom: 10px;
+            border: 1px solid #e5eaf1;
+            border-radius: 8px;
+            background: white;
+        }
+
+        .validation-item.failed {
+            border-left: 4px solid #dc2626;
+            background: #fffafa;
+        }
+
+        .validation-item.passed {
+            border-left: 4px solid #16a34a;
+            background: #f7fdf8;
+        }
+
+        .validation-item.warning {
+            border-left: 4px solid #d97706;
+            background: #fffbeb;
+        }
+
+        .validation-item strong {
+            font-size: 12px;
+        }
+
+        .validation-item p {
+            margin: 7px 0;
+            font-size: 12px;
+            line-height: 1.5;
+            color: #475569;
+        }
+
+        .validation-item small {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .no-validation {
+            padding: 20px;
+            text-align: center;
+            color: var(--muted);
+            background: #f8fafc;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        /* LINE ITEMS */
+
+        .line-item-content {
+            padding: 18px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .line-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .line-table th,
+        .line-table td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #edf0f5;
+            text-align: left;
+        }
+
+        .line-table th {
+            background: #f8fafc;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .line-note {
+            margin-top: 12px;
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        /* ACTIONS */
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .button {
+            padding: 12px 16px;
+            border: none;
+            border-radius: 7px;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background .15s, opacity .15s;
+        }
+
+        .button:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        .save {
+            background: #2459a6;
+        }
+
+        .save:hover {
+            background: #194782;
+        }
+
+        .approve {
+            background: #15803d;
+        }
+
+        .approve:hover {
+            background: #166534;
+        }
+
+        .feedback {
+            display: none;
+            padding: 13px 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+            font-size: 12px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.success {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+        }
+
+        .feedback.error {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+        }
+
+        .feedback.info {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e40af;
+        }
+
+        .footer {
+            padding: 20px;
+            color: #94a3b8;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        @media(max-width: 1100px) {
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+
+            iframe,
+            .document-image {
+                height: 620px;
+            }
+        }
+
+        @media(max-width: 700px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 16px;
+            }
+
+            .brand {
+                margin-bottom: 15px;
+            }
+
+            .logout-form {
+                margin-top: 10px;
+            }
+
+            .topbar {
+                padding: 15px 18px;
+            }
+
+            .content {
+                padding: 17px;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            iframe,
+            .document-image {
+                height: 480px;
+            }
+
+            .form-content {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            GST <span>INBOX</span>
+        </div>
+
+        <div class="nav-label">Workspace</div>
+
+        <a href="/dashboard" class="nav-link">
+            Dashboard
+        </a>
+
+        <a href="/clients/documents/upload" class="nav-link">
+            Upload invoices
+        </a>
+
+        <a href="/clients/documents/inbox" class="nav-link">
+            Invoice inbox
+        </a>
+
+        <a href="/review/queue" class="nav-link active">
+            Review queue
+        </a>
+
+        <form action="/auth/logout-page"
+              method="post"
+              class="logout-form">
+
+            <button type="submit" class="logout-button">
+                Sign out
+            </button>
+
+        </form>
+
+    </aside>
+
+
+    <div class="main-area">
+
+        <header class="topbar">
+
+            <div>
+                <div class="topbar-title">Invoice Review Workspace</div>
+                <div class="topbar-subtitle">
+                    Document verification and approval
+                </div>
+            </div>
+
+            <div class="topbar-title">
+                Invoice #{{ invoice.id }}
+            </div>
+
+        </header>
+
+
+        <main class="content" data-invoice-id="{{ invoice.id }}">
+
+            <div class="breadcrumb">
+                <a href="/review/queue">Review Queue</a>
+                &nbsp; / &nbsp;
+                Invoice #{{ invoice.id }}
+            </div>
+
+
+            <!-- PAGE HEADING -->
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Review Invoice</h1>
+
+                    <p>
+                        Verify the extracted information against
+                        the original invoice before approval.
+                    </p>
+                </div>
+
+                {% if invoice.review_status == "approved" %}
+                    <span class="status-badge status-approved">
+                        Approved
+                    </span>
+                {% elif invoice.review_status == "rejected" %}
+                    <span class="status-badge status-rejected">
+                        Rejected
+                    </span>
+                {% elif invoice.review_status == "needs_review" %}
+                    <span class="status-badge">
+                        Needs review
+                    </span>
+                {% else %}
+                    <span class="status-badge">
+                        {{ invoice.review_status | replace("_", " ") | title }}
+                    </span>
+                {% endif %}
+
+            </div>
+
+
+            <!-- SUMMARY CARDS -->
+
+            <section class="summary-grid">
+
+                <div class="summary-card">
+                    <small>Client workspace</small>
+                    <strong>{{ invoice.client.name }}</strong>
+                </div>
+
+                <div class="summary-card">
+                    <small>Invoice number</small>
+                    <strong>
+                        {{ invoice.invoice_number or "Not available" }}
+                    </strong>
+                </div>
+
+                <div class="summary-card">
+                    <small>Total invoice value</small>
+                    <strong>
+                        {% if invoice.total_amount is not none %}
+                            &#8377;{{ invoice.total_amount }}
+                        {% else %}
+                            Not available
+                        {% endif %}
+                    </strong>
+                </div>
+
+            </section>
+
+
+            <!-- DOCUMENT AND FORM -->
+
+            <div class="workspace">
+
+
+                <!-- LEFT: DOCUMENT PREVIEW -->
+
+                <section class="panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Original document</h3>
+                            <small>{{ document.original_filename }}</small>
+                        </div>
+
+                        <a
+                            class="document-link"
+                            href="/documents/{{ document.id }}/file"
+                            target="_blank">
+                            Open separately
+                        </a>
+                    </div>
+
+                    <div class="document-container">
+
+                        {% if document.mime_type == "application/pdf" %}
+
+                            <iframe
+                                src="/documents/{{ document.id }}/file"
+                                title="Original invoice PDF">
+                            </iframe>
+
+                        {% elif document.mime_type.startswith("image/") %}
+
+                            <img
+                                class="document-image"
+                                src="/documents/{{ document.id }}/file"
+                                alt="Original invoice image">
+
+                        {% else %}
+
+                            <div class="document-fallback">
+                                Preview is not available for this file type.
+
+                                <br>
+
+                                <a
+                                    class="document-link"
+                                    href="/documents/{{ document.id }}/file"
+                                    target="_blank">
+                                    Open original document
+                                </a>
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </section>
+
+
+                <!-- RIGHT: EDITABLE INVOICE INFORMATION -->
+
+                <div>
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+                            <h3>Extracted invoice information</h3>
+                            <small>Editable fields</small>
+                        </div>
+
+
+                        <div class="form-content">
+
+                            <form id="review-form">
+
+                                <!-- SUPPLIER -->
+
+                                <div class="section-heading">
+                                    <strong>Supplier information</strong>
+                                    <small>Section 01</small>
+                                </div>
+
+                                <div class="field-grid">
+
+                                    <div class="field full">
+                                        <label for="supplier_name">
+                                            Supplier name
+                                        </label>
+
+                                        <input
+                                            id="supplier_name"
+                                            name="supplier_name"
+                                            value="{{ invoice.supplier_name or '' }}"
+                                            placeholder="Supplier name">
+                                    </div>
+
+                                    <div class="field">
+                                        <label for="supplier_gstin">
+                                            Supplier GSTIN
+                                        </label>
+
+                                        <input
+                                            id="supplier_gstin"
+                                            name="supplier_gstin"
+                                            maxlength="15"
+                                            value="{{ invoice.supplier_gstin or '' }}"
+                                            placeholder="15-character GSTIN">
+                                    </div>
+
+                                    <div class="field">
+                                        <label for="recipient_gstin">
+                                            Recipient GSTIN
+                                        </label>
+
+                                        <input
+                                            id="recipient_gstin"
+                                            name="recipient_gstin"
+                                            maxlength="15"
+                                            value="{{ invoice.recipient_gstin or '' }}"
+                                            placeholder="15-character GSTIN">
+                                    </div>
+
+                                </div>
+
+
+                                <!-- INVOICE DETAILS -->
+
+                                <div class="section-heading">
+                                    <strong>Invoice information</strong>
+                                    <small>Section 02</small>
+                                </div>
+
+                                <div class="field-grid">
+
+                                    <div class="field">
+                                        <label for="invoice_number">
+                                            Invoice number
+                                        </label>
+
+                                        <input
+                                            id="invoice_number"
+                                            name="invoice_number"
+                                            value="{{ invoice.invoice_number or '' }}"
+                                            placeholder="Invoice number">
+                                    </div>
+
+                                    <div class="field">
+                                        <label for="invoice_date">
+                                            Invoice date
+                                        </label>
+
+                                        <input
+                                            type="date"
+                                            id="invoice_date"
+                                            name="invoice_date"
+                                            value="{{ invoice.invoice_date.isoformat() if invoice.invoice_date else '' }}">
+                                    </div>
+
+                                    <div class="field full">
+                                        <label for="place_of_supply_state_code">
+                                            Place of supply state code
+                                        </label>
+
+                                        <input
+                                            id="place_of_supply_state_code"
+                                            name="place_of_supply_state_code"
+                                            maxlength="2"
+                                            value="{{ invoice.place_of_supply_state_code or '' }}"
+                                            placeholder="For example: 09">
+                                    </div>
+
+                                </div>
+
+
+                                <!-- TAX DETAILS -->
+
+                                <div class="section-heading">
+                                    <strong>Tax information</strong>
+                                    <small>Section 03</small>
+                                </div>
+
+                                <div class="field-grid">
+
+                                    <div class="field">
+                                        <label for="taxable_value">
+                                            Taxable value (₹)
+                                        </label>
+
+                                        <input
+                                            type="number"
+                                            step="0.01"
+                                            id="taxable_value"
+                                            name="taxable_value"
+                                            value="{{ invoice.taxable_value if invoice.taxable_value is not none else '' }}">
+                                    </div>
+
+                                    <div class="field">
+                                        <label for="total_amount">
+                                            Invoice total (₹)
+                                        </label>
+
+                                        <input
+                                            type="number"
+                                            step="0.01"
+                                            id="total_amount"
+                                            name="total_amount"
+                                            value="{{ invoice.total_amount if invoice.total_amount is not none else '' }}">
+                                    </div>
+
+                                    <div class="field">
+                                        <label for="cgst_amount">
+                                            CGST (₹)
+                                        </label>
+
+                                        <input
+                                            type="number"
+                                            step="0.01"
+                                            id="cgst_amount"
+                                            name="cgst_amount"
+                                            value="{{ invoice.cgst_amount if invoice.cgst_amount is not none else '' }}">
+                                    </div>
+
+                                    <div class="field">
+                                        <label for="sgst_amount">
+                                            SGST (₹)
+                                        </label>
+
+                                        <input
+                                            type="number"
+                                            step="0.01"
+                                            id="sgst_amount"
+                                            name="sgst_amount"
+                                            value="{{ invoice.sgst_amount if invoice.sgst_amount is not none else '' }}">
+                                    </div>
+
+                                    <div class="field">
+                                        <label for="igst_amount">
+                                            IGST (₹)
+                                        </label>
+
+                                        <input
+                                            type="number"
+                                            step="0.01"
+                                            id="igst_amount"
+                                            name="igst_amount"
+                                            value="{{ invoice.igst_amount if invoice.igst_amount is not none else '' }}">
+                                    </div>
+
+                                    <div class="field">
+                                        <label for="cess_amount">
+                                            Cess (₹)
+                                        </label>
+
+                                        <input
+                                            type="number"
+                                            step="0.01"
+                                            id="cess_amount"
+                                            name="cess_amount"
+                                            value="{{ invoice.cess_amount if invoice.cess_amount is not none else '' }}">
+                                    </div>
+
+                                </div>
+
+
+                                <!-- ACTIONS -->
+
+                                <div class="actions">
+
+                                    <button
+                                        class="button save"
+                                        type="submit"
+                                        id="save-button">
+                                        Save corrections
+                                    </button>
+
+                                    <button
+                                        class="button approve"
+                                        type="button"
+                                        id="approve-button">
+                                        Approve invoice
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                            <div
+                                id="feedback"
+                                class="feedback"
+                                role="status"
+                                aria-live="polite">
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- VALIDATION RESULTS -->
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+                            <h3>GST validation results</h3>
+                            <small>
+                                {{ invoice.validation_results | length }}
+                                rule(s)
+                            </small>
+                        </div>
+
+                        <div class="validation-content">
+
+                            {% set ns = namespace(passed=0, failed=0) %}
+
+                            {% for result in invoice.validation_results %}
+                                {% if result.passed %}
+                                    {% set ns.passed = ns.passed + 1 %}
+                                {% else %}
+                                    {% set ns.failed = ns.failed + 1 %}
+                                {% endif %}
+                            {% endfor %}
+
+                            <div class="validation-summary">
+
+                                <span class="validation-count passed">
+                                    {{ ns.passed }} Passed
+                                </span>
+
+                                <span class="validation-count failed">
+                                    {{ ns.failed }} Failed
+                                </span>
+
+                            </div>
+
+
+                            {% if invoice.validation_results %}
+
+                                {% for result in invoice.validation_results %}
+
+                                    <div class="validation-item
+                                        {% if result.passed %}
+                                            passed
+                                        {% elif result.severity == 'error' %}
+                                            failed
+                                        {% else %}
+                                            warning
+                                        {% endif %}
+                                    ">
+
+                                        <strong>
+                                            {{ result.rule_code }}
+                                        </strong>
+
+                                        <p>{{ result.message }}</p>
+
+                                        <small>
+                                            Severity: {{ result.severity | title }}
+                                            ·
+                                            {{ "Passed" if result.passed else "Failed" }}
+                                        </small>
+
+                                    </div>
+
+                                {% endfor %}
+
+                            {% else %}
+
+                                <div class="no-validation">
+                                    No validation results are available.
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- LINE ITEMS -->
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+                            <h3>Extracted line items</h3>
+                            <small>{{ invoice.line_items | length }} item(s)</small>
+                        </div>
+
+                        <div class="line-item-content">
+
+                            {% if invoice.line_items %}
+
+                                <div class="table-wrapper">
+
+                                    <table class="line-table">
+
+                                        <thead>
+                                            <tr>
+                                                <th>Description</th>
+                                                <th>HSN/SAC</th>
+                                                <th>Quantity</th>
+                                                <th>Unit price</th>
+                                                <th>Taxable value</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+
+                                            {% for item in invoice.line_items %}
+
+                                                <tr>
+                                                    <td>{{ item.description }}</td>
+                                                    <td>{{ item.hsn_sac or "-" }}</td>
+                                                    <td>{{ item.quantity if item.quantity is not none else "-" }}</td>
+                                                    <td>{{ item.unit_price if item.unit_price is not none else "-" }}</td>
+                                                    <td>{{ item.taxable_value if item.taxable_value is not none else "-" }}</td>
+                                                </tr>
+
+                                            {% endfor %}
+
+                                        </tbody>
+
+                                    </table>
+
+                                </div>
+
+                                <div class="line-note">
+                                    Line-item editing is not available in the current interface.
+                                </div>
+
+                            {% else %}
+
+                                <div class="no-validation">
+                                    No line items were extracted from this invoice.
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer">
+                GST Invoice Inbox · Invoice review workspace
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<script>
+    const invoiceId = document.querySelector("main").dataset.invoiceId;
+
+    const feedback = document.getElementById("feedback");
+    const saveButton = document.getElementById("save-button");
+    const approveButton = document.getElementById("approve-button");
+
+
+    function showFeedback(message, type) {
+        feedback.textContent = message;
+        feedback.className = "feedback show " + type;
+    }
+
+
+    function getErrorMessage(result) {
+        const detail = result.detail;
+
+        if (typeof detail === "string") {
+            return detail;
+        }
+
+        if (detail && typeof detail === "object") {
+            let message = detail.message || "The request could not be completed.";
+
+            if (Array.isArray(detail.failed_rules)) {
+                const rules = detail.failed_rules.map(
+                    rule => `${rule.rule_code}: ${rule.message}`
+                );
+
+                if (rules.length) {
+                    message += "\n" + rules.join("\n");
+                }
+            }
+
+            return message;
+        }
+
+        return "An unexpected error occurred.";
+    }
+
+
+    async function readResponse(response) {
+        const result = await response.json().catch(
+            () => ({ detail: "The server returned an unreadable response." })
+        );
+
+        if (!response.ok) {
+            throw new Error(getErrorMessage(result));
+        }
+
+        return result;
+    }
+
+
+    // SAVE CORRECTIONS
+
+    document.getElementById("review-form").addEventListener(
+        "submit",
+        async function(event) {
+
+            event.preventDefault();
+
+            const formData = new FormData(this);
+            const payload = {};
+
+            for (const [key, value] of formData.entries()) {
+                const cleaned = value.trim();
+                payload[key] = cleaned === "" ? null : cleaned;
+            }
+
+            saveButton.disabled = true;
+            approveButton.disabled = true;
+
+            showFeedback(
+                "Saving corrections and updating validation results...",
+                "info"
+            );
+
+            try {
+
+                const response = await fetch(
+                    `/review/invoices/${invoiceId}`,
+                    {
+                        method: "PATCH",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(payload)
+                    }
+                );
+
+                await readResponse(response);
+
+                showFeedback(
+                    "Corrections saved successfully. Refreshing invoice details...",
+                    "success"
+                );
+
+                setTimeout(() => location.reload(), 1000);
+
+            } catch(error) {
+
+                showFeedback(error.message, "error");
+
+                saveButton.disabled = false;
+                approveButton.disabled = false;
+            }
+        }
+    );
+
+
+    // APPROVE INVOICE
+
+    approveButton.addEventListener("click", async function() {
+
+        const confirmed = confirm(
+            "Are you sure you want to approve this invoice?"
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        saveButton.disabled = true;
+        approveButton.disabled = true;
+
+        showFeedback(
+            "Checking invoice validation before approval...",
+            "info"
+        );
+
+        try {
+
+            const response = await fetch(
+                `/review/invoices/${invoiceId}/approve`,
+                {
+                    method: "POST"
+                }
+            );
+
+            await readResponse(response);
+
+            showFeedback(
+                "Invoice approved successfully. Returning to the review queue...",
+                "success"
+            );
+
+            setTimeout(() => {
+                window.location.href = "/review/queue";
+            }, 1200);
+
+        } catch(error) {
+
+            showFeedback(
+                "Approval could not be completed:\n" + error.message,
+                "error"
+            );
+
+            saveButton.disabled = false;
+            approveButton.disabled = false;
+        }
+
+    });
+</script>
+
+</body>
+</html>

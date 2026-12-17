@@ -1,0 +1,614 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Review Queue | GST Invoice Inbox</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 245px;
+            flex-shrink: 0;
+            background: #142b4a;
+            color: white;
+            padding: 25px 16px;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: bold;
+            margin: 0 12px 35px;
+        }
+
+        .brand span {
+            color: #7db4ff;
+        }
+
+        .nav-label {
+            margin: 22px 12px 10px;
+            color: #91a4bd;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 13px 12px;
+            margin-bottom: 5px;
+            border-radius: 7px;
+            color: #dce7f5;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #24466e;
+            color: white;
+        }
+
+        .logout-form {
+            margin-top: 30px;
+        }
+
+        .logout-button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 7px;
+            background: #24466e;
+            color: white;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        /* MAIN AREA */
+
+        .main-area {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .topbar {
+            height: 72px;
+            padding: 0 30px;
+            background: white;
+            border-bottom: 1px solid #e5eaf1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .topbar-title {
+            font-weight: bold;
+        }
+
+        .content {
+            max-width: 1350px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            margin: 0 0 8px;
+            font-size: 26px;
+        }
+
+        .heading p {
+            color: #718096;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* SUMMARY */
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            padding: 22px;
+            background: white;
+            border: 1px solid #e6eaf0;
+            border-radius: 11px;
+        }
+
+        .summary-card small {
+            color: #718096;
+        }
+
+        .summary-card strong {
+            display: block;
+            margin-top: 12px;
+            font-size: 30px;
+            color: #b45309;
+        }
+
+        /* INVOICE CARDS */
+
+        .invoice-card {
+            background: white;
+            border: 1px solid #e6eaf0;
+            border-radius: 11px;
+            padding: 23px;
+            margin-bottom: 18px;
+        }
+
+        .invoice-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .invoice-top h3 {
+            margin: 0 0 7px;
+            font-size: 18px;
+        }
+
+        .invoice-id {
+            color: #8490a1;
+            font-size: 12px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 11px;
+            border-radius: 20px;
+            background: #fff7ed;
+            color: #9a3412;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .meta {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .meta-item {
+            padding: 14px;
+            background: #f8fafc;
+            border-radius: 8px;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .meta-item small {
+            display: block;
+            margin-bottom: 7px;
+            color: #718096;
+            font-size: 12px;
+        }
+
+        .meta-item strong {
+            font-size: 14px;
+        }
+
+        /* VALIDATION */
+
+        .validation-box {
+            padding: 17px;
+            border: 1px solid #fecaca;
+            border-radius: 9px;
+            background: #fffafa;
+            margin-bottom: 20px;
+        }
+
+        .validation-box h4 {
+            margin: 0 0 12px;
+            color: #991b1b;
+            font-size: 14px;
+        }
+
+        .errors {
+            margin: 0;
+            padding-left: 20px;
+            color: #991b1b;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .no-errors {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* ACTIONS */
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 11px 17px;
+            border-radius: 7px;
+            background: #2459a6;
+            color: white;
+            text-decoration: none;
+            border: none;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background: #194782;
+        }
+
+        .button-secondary {
+            background: #e8eef7;
+            color: #334155;
+        }
+
+        .button-secondary:hover {
+            background: #dbe5f2;
+        }
+
+        /* EMPTY STATE */
+
+        .empty {
+            padding: 55px 20px;
+            background: white;
+            border: 1px solid #e6eaf0;
+            border-radius: 11px;
+            text-align: center;
+        }
+
+        .empty h3 {
+            margin-bottom: 9px;
+        }
+
+        .empty p {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .footer {
+            padding: 20px;
+            color: #94a3b8;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        @media(max-width: 950px) {
+            .meta {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 700px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 16px;
+            }
+
+            .brand {
+                margin-bottom: 15px;
+            }
+
+            .content {
+                padding: 18px;
+            }
+
+            .topbar {
+                padding: 0 18px;
+            }
+
+            .meta,
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            GST <span>INBOX</span>
+        </div>
+
+        <div class="nav-label">Workspace</div>
+
+        <a href="/dashboard" class="nav-link">
+            Dashboard
+        </a>
+
+        <a href="/clients/documents/upload" class="nav-link">
+            Upload invoices
+        </a>
+
+        <a href="/clients/documents/inbox" class="nav-link">
+            Invoice inbox
+        </a>
+
+        <a href="/review/queue" class="nav-link active">
+            Review queue
+        </a>
+
+        <form action="/auth/logout-page"
+              method="post"
+              class="logout-form">
+
+            <button type="submit" class="logout-button">
+                Sign out
+            </button>
+
+        </form>
+
+    </aside>
+
+
+    <div class="main-area">
+
+        <header class="topbar">
+            <div class="topbar-title">
+                GST Invoice Inbox
+            </div>
+
+            <div>
+                Review and approval workspace
+            </div>
+        </header>
+
+
+        <main class="content">
+
+            <div class="heading">
+
+                <h1>Invoice Review Queue</h1>
+
+                <p>
+                    Review doubtful invoices, inspect validation
+                    issues and correct extracted information.
+                </p>
+
+            </div>
+
+
+            <section class="summary-grid">
+
+                <div class="summary-card">
+
+                    <small>Invoices requiring review</small>
+
+                    <strong>{{ invoices | length }}</strong>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <small>Review workflow</small>
+
+                    <strong style="font-size: 19px; color: #2459a6;">
+                        Manual approval
+                    </strong>
+
+                </div>
+
+            </section>
+
+
+            {% if invoices %}
+
+                {% for invoice in invoices %}
+
+                    <section class="invoice-card">
+
+                        <div class="invoice-top">
+
+                            <div>
+
+                                <h3>
+                                    {{ invoice.invoice_number or
+                                       "Invoice number unavailable" }}
+                                </h3>
+
+                                <div class="invoice-id">
+                                    Invoice ID: #{{ invoice.id }}
+                                </div>
+
+                            </div>
+
+                            <span class="status">
+                                NEEDS REVIEW
+                            </span>
+
+                        </div>
+
+
+                        <div class="meta">
+
+                            <div class="meta-item">
+                                <small>Client</small>
+                                <strong>
+                                    {{ invoice.client.name }}
+                                </strong>
+                            </div>
+
+                            <div class="meta-item">
+                                <small>Supplier</small>
+                                <strong>
+                                    {{ invoice.supplier_name or
+                                       "Not extracted" }}
+                                </strong>
+                            </div>
+
+                            <div class="meta-item">
+                                <small>Supplier GSTIN</small>
+                                <strong>
+                                    {{ invoice.supplier_gstin or
+                                       "Not extracted" }}
+                                </strong>
+                            </div>
+
+                            <div class="meta-item">
+                                <small>Invoice date</small>
+                                <strong>
+                                    {{ invoice.invoice_date or
+                                       "Not extracted" }}
+                                </strong>
+                            </div>
+
+                            <div class="meta-item">
+                                <small>Taxable value</small>
+                                <strong>
+                                    {% if invoice.taxable_value is not none %}
+                                        &#8377;{{ invoice.taxable_value }}
+                                    {% else %}
+                                        Not extracted
+                                    {% endif %}
+                                </strong>
+                            </div>
+
+                            <div class="meta-item">
+                                <small>Total amount</small>
+                                <strong>
+                                    {% if invoice.total_amount is not none %}
+                                        &#8377;{{ invoice.total_amount }}
+                                    {% else %}
+                                        Not extracted
+                                    {% endif %}
+                                </strong>
+                            </div>
+
+                            <div class="meta-item">
+                                <small>Original document</small>
+                                <strong>
+                                    {{ invoice.document.original_filename }}
+                                </strong>
+                            </div>
+
+                            <div class="meta-item">
+                                <small>Extraction method</small>
+                                <strong>
+                                    {{ invoice.extraction_method or "-" }}
+                                </strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="validation-box">
+
+                            <h4>Validation issues</h4>
+
+                            <ul class="errors">
+
+                                {% for result in invoice.validation_results %}
+
+                                    {% if not result.passed %}
+
+                                        <li>
+                                            <strong>{{ result.rule_code }}</strong>:
+                                            {{ result.message }}
+                                        </li>
+
+                                    {% endif %}
+
+                                {% endfor %}
+
+                            </ul>
+
+                        </div>
+
+
+                        <div class="actions">
+
+                            <a
+                                class="button"
+                                href="/review/invoices/{{ invoice.id }}">
+                                Review invoice
+                            </a>
+
+                            <a
+                                class="button button-secondary"
+                                href="/documents/{{ invoice.document.id }}/file"
+                                target="_blank">
+                                View original document
+                            </a>
+
+                        </div>
+
+                    </section>
+
+                {% endfor %}
+
+            {% else %}
+
+                <section class="empty">
+
+                    <h3>No invoices need review</h3>
+
+                    <p>
+                        There are currently no invoices in your
+                        review queue.
+                    </p>
+
+                    <a href="/clients/documents/inbox"
+                       class="button">
+                        Open invoice inbox
+                    </a>
+
+                </section>
+
+            {% endif %}
+
+
+            <div class="footer">
+                GST Invoice Inbox · Review workspace
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+</body>
+</html>

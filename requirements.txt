@@ -1,0 +1,15 @@
+
+fastapi
+uvicorn[standard]
+sqlalchemy
+jinja2
+python-multipart
+pymupdf
+pydantic
+pillow
+reportlab
+python-dotenv
+pytesseract
+groq
+pwdlib[argon2]
+itsdangerous

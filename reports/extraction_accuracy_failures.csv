@@ -1,0 +1,370 @@
+﻿source,document_id,filename,field,expected,actual,extraction_method,extraction_error
+image,SYN-0001,SYN-0001.jpg,supplier_gstin,09ABCCA0001Z1ZC,O9ABCCA0001Z1ZC,tesseract_ocr,
+image,SYN-0001,SYN-0001.jpg,recipient_gstin,09ABCCA9001Z1ZU,08ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0002,SYN-0002.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0003,SYN-0003.jpg,supplier_gstin,09ABCCA0003Z1ZA,09ABCCA0003Z12A,tesseract_ocr,
+image,SYN-0004,SYN-0004.jpg,supplier_gstin,09ABCCA0004Z1Z9,O9ABCCA0004Z1Z9,tesseract_ocr,
+image,SYN-0005,SYN-0005.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1 ZU,tesseract_ocr,
+image,SYN-0006,SYN-0006.jpg,supplier_gstin,09ABCCA0006Z1Z7,O9ABCCA00062127,tesseract_ocr,
+image,SYN-0006,SYN-0006.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0007,SYN-0007.jpg,supplier_gstin,09ABCCA0007Z1Z6,099ABCCA0007Z1Z6,tesseract_ocr,
+image,SYN-0007,SYN-0007.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0008,SYN-0008.jpg,supplier_gstin,09ABCCA0008Z1Z5,O9ABCCA0008Z1Z5,tesseract_ocr,
+image,SYN-0009,SYN-0009.jpg,supplier_gstin,09ABCCA0009Z1Z4,099ABCCA0009Z2124,tesseract_ocr,
+image,SYN-0009,SYN-0009.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0010,SYN-0010.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0011,SYN-0011.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0012,SYN-0012.jpg,supplier_gstin,09ABCCA0012Z1Z9,O9ABCCA0012Z12Z9,tesseract_ocr,
+image,SYN-0013,SYN-0013.jpg,supplier_gstin,09ABCCA0013Z1Z8,09ABCCA00132128,tesseract_ocr,
+image,SYN-0013,SYN-0013.jpg,recipient_gstin,09ABCCA9001Z1ZU,099ABCCA900121ZU,tesseract_ocr,
+image,SYN-0014,SYN-0014.jpg,supplier_gstin,09ABCCA0014Z1Z7,O9ABCCA0014Z1Z7,tesseract_ocr,
+image,SYN-0014,SYN-0014.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0015,SYN-0015.jpg,supplier_name,Bluepeak Technologies 015,,tesseract_ocr,ValueError: Unsupported invoice date format: 21 -06-2026
+image,SYN-0015,SYN-0015.jpg,supplier_gstin,09ABCCA0015Z1Z6,,tesseract_ocr,ValueError: Unsupported invoice date format: 21 -06-2026
+image,SYN-0015,SYN-0015.jpg,recipient_gstin,09ABCCA9001Z1ZU,,tesseract_ocr,ValueError: Unsupported invoice date format: 21 -06-2026
+image,SYN-0015,SYN-0015.jpg,invoice_number,SYN/2026-27/0015,,tesseract_ocr,ValueError: Unsupported invoice date format: 21 -06-2026
+image,SYN-0015,SYN-0015.jpg,invoice_date,21-06-2026,,tesseract_ocr,ValueError: Unsupported invoice date format: 21 -06-2026
+image,SYN-0015,SYN-0015.jpg,place_of_supply_state_code,09,,tesseract_ocr,ValueError: Unsupported invoice date format: 21 -06-2026
+image,SYN-0015,SYN-0015.jpg,taxable_value,750.00,,tesseract_ocr,ValueError: Unsupported invoice date format: 21 -06-2026
+image,SYN-0015,SYN-0015.jpg,cgst_amount,67.50,,tesseract_ocr,ValueError: Unsupported invoice date format: 21 -06-2026
+image,SYN-0015,SYN-0015.jpg,sgst_amount,67.50,,tesseract_ocr,ValueError: Unsupported invoice date format: 21 -06-2026
+image,SYN-0015,SYN-0015.jpg,igst_amount,0.00,,tesseract_ocr,ValueError: Unsupported invoice date format: 21 -06-2026
+image,SYN-0015,SYN-0015.jpg,cess_amount,0.00,,tesseract_ocr,ValueError: Unsupported invoice date format: 21 -06-2026
+image,SYN-0015,SYN-0015.jpg,total_amount,885.00,,tesseract_ocr,ValueError: Unsupported invoice date format: 21 -06-2026
+image,SYN-0015,SYN-0015.jpg,description,Steel Fasteners,,tesseract_ocr,ValueError: Unsupported invoice date format: 21 -06-2026
+image,SYN-0015,SYN-0015.jpg,hsn_sac,7318,,tesseract_ocr,ValueError: Unsupported invoice date format: 21 -06-2026
+image,SYN-0015,SYN-0015.jpg,quantity,1,,tesseract_ocr,ValueError: Unsupported invoice date format: 21 -06-2026
+image,SYN-0015,SYN-0015.jpg,unit_price,750.00,,tesseract_ocr,ValueError: Unsupported invoice date format: 21 -06-2026
+image,SYN-0017,SYN-0017.jpg,supplier_gstin,09ABCCA0017Z1Z4,O9ABCCA0017Z1Z4,tesseract_ocr,
+image,SYN-0017,SYN-0017.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0018,SYN-0018.jpg,supplier_gstin,09ABCCA0018Z1Z3,0O9ABCCA0018Z1Z3,tesseract_ocr,
+image,SYN-0019,SYN-0019.jpg,supplier_gstin,09ABCCA0019Z1Z2,O9ABCCA00192122,tesseract_ocr,
+image,SYN-0019,SYN-0019.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0020,SYN-0020.jpg,supplier_gstin,09ABCCA0020Z1Z9,O9ABCCA002021Z9,tesseract_ocr,
+image,SYN-0020,SYN-0020.jpg,recipient_gstin,27ABCCA9002Z1ZV,27ABCCAQ002Z1ZV,tesseract_ocr,
+image,SYN-0021,SYN-0021.jpg,supplier_gstin,09ABCCA0021Z1Z8,O9ABCCA0021Z1Z8,tesseract_ocr,
+image,SYN-0021,SYN-0021.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0022,SYN-0022.jpg,supplier_gstin,09ABCCA0022Z1Z7,09ABCCA00227127,tesseract_ocr,
+image,SYN-0022,SYN-0022.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCAS001 ZiZU,tesseract_ocr,
+image,SYN-0023,SYN-0023.jpg,supplier_name,Bluepeak Technologies 023,,tesseract_ocr,ValueError: Unsupported invoice date format: 15-1 1-2026
+image,SYN-0023,SYN-0023.jpg,supplier_gstin,09ABCCA0023Z1Z6,,tesseract_ocr,ValueError: Unsupported invoice date format: 15-1 1-2026
+image,SYN-0023,SYN-0023.jpg,recipient_gstin,09ABCCA9001Z1ZU,,tesseract_ocr,ValueError: Unsupported invoice date format: 15-1 1-2026
+image,SYN-0023,SYN-0023.jpg,invoice_number,SYN/2026-27/0023,,tesseract_ocr,ValueError: Unsupported invoice date format: 15-1 1-2026
+image,SYN-0023,SYN-0023.jpg,invoice_date,15-11-2026,,tesseract_ocr,ValueError: Unsupported invoice date format: 15-1 1-2026
+image,SYN-0023,SYN-0023.jpg,place_of_supply_state_code,09,,tesseract_ocr,ValueError: Unsupported invoice date format: 15-1 1-2026
+image,SYN-0023,SYN-0023.jpg,taxable_value,250.00,,tesseract_ocr,ValueError: Unsupported invoice date format: 15-1 1-2026
+image,SYN-0023,SYN-0023.jpg,cgst_amount,22.50,,tesseract_ocr,ValueError: Unsupported invoice date format: 15-1 1-2026
+image,SYN-0023,SYN-0023.jpg,sgst_amount,22.50,,tesseract_ocr,ValueError: Unsupported invoice date format: 15-1 1-2026
+image,SYN-0023,SYN-0023.jpg,igst_amount,0.00,,tesseract_ocr,ValueError: Unsupported invoice date format: 15-1 1-2026
+image,SYN-0023,SYN-0023.jpg,cess_amount,0.00,,tesseract_ocr,ValueError: Unsupported invoice date format: 15-1 1-2026
+image,SYN-0023,SYN-0023.jpg,total_amount,295.00,,tesseract_ocr,ValueError: Unsupported invoice date format: 15-1 1-2026
+image,SYN-0023,SYN-0023.jpg,description,Electronic Components,,tesseract_ocr,ValueError: Unsupported invoice date format: 15-1 1-2026
+image,SYN-0023,SYN-0023.jpg,hsn_sac,8482,,tesseract_ocr,ValueError: Unsupported invoice date format: 15-1 1-2026
+image,SYN-0023,SYN-0023.jpg,quantity,1,,tesseract_ocr,ValueError: Unsupported invoice date format: 15-1 1-2026
+image,SYN-0023,SYN-0023.jpg,unit_price,250.00,,tesseract_ocr,ValueError: Unsupported invoice date format: 15-1 1-2026
+image,SYN-0024,SYN-0024.jpg,supplier_gstin,09ABCCA0024Z1Z5,O9ABCCA0024Z1Z5,tesseract_ocr,
+image,SYN-0025,SYN-0025.jpg,supplier_gstin,09ABCCA0025Z1Z4,09ABCCA00252124,tesseract_ocr,
+image,SYN-0026,SYN-0026.jpg,supplier_gstin,09ABCCA0026Z1Z3,O9ABCCA0026Z1Z3,tesseract_ocr,
+image,SYN-0026,SYN-0026.jpg,recipient_gstin,09ABCCA9001Z1ZU,09ABCCA9001Z21ZU,tesseract_ocr,
+image,SYN-0027,SYN-0027.jpg,supplier_gstin,09ABCCA0027Z1Z2,O9ABCCA0027Z1Z2,tesseract_ocr,
+image,SYN-0027,SYN-0027.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0028,SYN-0028.jpg,supplier_gstin,09ABCCA0028Z1Z1,O9ABCCA00282121,tesseract_ocr,
+image,SYN-0029,SYN-0029.jpg,supplier_gstin,09ABCCA0029Z1Z0,O9ABCCA002921 zo,tesseract_ocr,
+image,SYN-0029,SYN-0029.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0030,SYN-0030.jpg,supplier_gstin,09ABCCA0030Z1Z7,O9ABCCA00302127,tesseract_ocr,
+image,SYN-0030,SYN-0030.jpg,recipient_gstin,09ABCCA9001Z1ZU,09ABCCA9001 Z1ZU,tesseract_ocr,
+image,SYN-0031,SYN-0031.jpg,supplier_gstin,09ABCCA0031Z1Z6,O9ABCCA0031Z1Z6,tesseract_ocr,
+image,SYN-0031,SYN-0031.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0032,SYN-0032.jpg,supplier_gstin,09ABCCA0032Z1Z5,O9ABCCA0032Z1Z5,tesseract_ocr,
+image,SYN-0033,SYN-0033.jpg,supplier_name,Aster Components Pvt Ltd 033,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0033,SYN-0033.jpg,supplier_gstin,09ABCCA0033Z1Z4,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0033,SYN-0033.jpg,recipient_gstin,09ABCCA9001Z1ZU,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0033,SYN-0033.jpg,invoice_number,SYN/2026-27/0033,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0033,SYN-0033.jpg,invoice_date,30-09-2026,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0033,SYN-0033.jpg,place_of_supply_state_code,09,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0033,SYN-0033.jpg,taxable_value,1000.00,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0033,SYN-0033.jpg,cgst_amount,90.00,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0033,SYN-0033.jpg,sgst_amount,90.00,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0033,SYN-0033.jpg,igst_amount,0.00,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0033,SYN-0033.jpg,cess_amount,0.00,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0033,SYN-0033.jpg,total_amount,1180.00,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0033,SYN-0033.jpg,description,Industrial Machinery,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0033,SYN-0033.jpg,hsn_sac,8471,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0033,SYN-0033.jpg,quantity,2,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0033,SYN-0033.jpg,unit_price,500.00,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0034,SYN-0034.jpg,supplier_gstin,09ABCCA0034Z1Z3,O9ABCCA0034Z1Z3,tesseract_ocr,
+image,SYN-0035,SYN-0035.jpg,supplier_gstin,09ABCCA0035Z1Z2,O9ABCCA0035Z1Z2,tesseract_ocr,
+image,SYN-0035,SYN-0035.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0036,SYN-0036.jpg,recipient_gstin,27ABCCA9002Z1ZV,27ABCCA900221ZV,tesseract_ocr,
+image,SYN-0037,SYN-0037.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0038,SYN-0038.jpg,supplier_gstin,09ABCCA0038Z1ZZ,O9ABCCA0038Z1ZZ,tesseract_ocr,
+image,SYN-0038,SYN-0038.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0039,SYN-0039.jpg,supplier_gstin,09ABCCA0039Z1ZY,O9ABCCA0039Z1ZY,tesseract_ocr,
+image,SYN-0039,SYN-0039.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0040,SYN-0040.jpg,supplier_gstin,09ABCCA0040Z1Z5,O9ABCCA0040Z1Z5,tesseract_ocr,
+image,SYN-0041,SYN-0041.jpg,supplier_gstin,09ABCCA0041Z1Z4,O9ABCCA00412124,tesseract_ocr,
+image,SYN-0041,SYN-0041.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0042,SYN-0042.jpg,supplier_gstin,09ABCCA0042Z1Z3,O9ABCCA0042Z123,tesseract_ocr,
+image,SYN-0042,SYN-0042.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001 Z1ZU,tesseract_ocr,
+image,SYN-0043,SYN-0043.jpg,recipient_gstin,09ABCCA9001Z1ZU,0O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0044,SYN-0044.jpg,supplier_name,Prime Trading Company 044,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 144 60.00
+image,SYN-0044,SYN-0044.jpg,supplier_gstin,09ABCCA0044Z1Z1,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 144 60.00
+image,SYN-0044,SYN-0044.jpg,recipient_gstin,27ABCCA9002Z1ZV,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 144 60.00
+image,SYN-0044,SYN-0044.jpg,invoice_number,SYN/2026-27/0044,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 144 60.00
+image,SYN-0044,SYN-0044.jpg,invoice_date,06-09-2026,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 144 60.00
+image,SYN-0044,SYN-0044.jpg,place_of_supply_state_code,27,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 144 60.00
+image,SYN-0044,SYN-0044.jpg,taxable_value,12000.00,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 144 60.00
+image,SYN-0044,SYN-0044.jpg,cgst_amount,0.00,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 144 60.00
+image,SYN-0044,SYN-0044.jpg,sgst_amount,0.00,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 144 60.00
+image,SYN-0044,SYN-0044.jpg,igst_amount,2160.00,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 144 60.00
+image,SYN-0044,SYN-0044.jpg,cess_amount,0.00,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 144 60.00
+image,SYN-0044,SYN-0044.jpg,total_amount,14160.00,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 144 60.00
+image,SYN-0044,SYN-0044.jpg,description,Steel Fasteners,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 144 60.00
+image,SYN-0044,SYN-0044.jpg,hsn_sac,8471,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 144 60.00
+image,SYN-0044,SYN-0044.jpg,quantity,10,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 144 60.00
+image,SYN-0044,SYN-0044.jpg,unit_price,1200.00,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 144 60.00
+image,SYN-0045,SYN-0045.jpg,supplier_gstin,09ABCCA0045Z1Z0,09ABCCA00452120,tesseract_ocr,
+image,SYN-0045,SYN-0045.jpg,recipient_gstin,09ABCCA9001Z1ZU,09ABCCA9001Z12U,tesseract_ocr,
+image,SYN-0046,SYN-0046.jpg,supplier_gstin,09ABCCA0046Z1ZZ,O9ABCCA0046Z122,tesseract_ocr,
+image,SYN-0047,SYN-0047.jpg,supplier_gstin,09ABCCA0047Z1ZY,O9ABCCA0047Z1ZY,tesseract_ocr,
+image,SYN-0047,SYN-0047.jpg,recipient_gstin,09ABCCA9001Z1ZU,0O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0048,SYN-0048.jpg,supplier_gstin,09ABCCA0048Z1ZX,O9ABCCA0048Z1ZX,tesseract_ocr,
+image,SYN-0049,SYN-0049.jpg,supplier_gstin,09ABCCA0049Z1ZW,O9ABCCA0049Z1ZW,tesseract_ocr,
+image,SYN-0049,SYN-0049.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0050,SYN-0050.jpg,supplier_gstin,09ABCCA0050Z1Z3,O9ABCCA0050Z123,tesseract_ocr,
+image,SYN-0050,SYN-0050.jpg,recipient_gstin,09ABCCA9001Z1ZU,09ABCCA9001Z1 zu,tesseract_ocr,
+image,SYN-0051,SYN-0051.jpg,supplier_gstin,09ABCCA0051Z1Z2,O9ABCCA0051Z1Z2,tesseract_ocr,
+image,SYN-0051,SYN-0051.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU.,tesseract_ocr,
+image,SYN-0052,SYN-0052.jpg,supplier_gstin,09ABCCA0052Z1Z1,O9ABCCA0052Z1Z1,tesseract_ocr,
+image,SYN-0054,SYN-0054.jpg,supplier_name,Apex Engineering Works 054,,tesseract_ocr,"ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24,00"
+image,SYN-0054,SYN-0054.jpg,supplier_gstin,09ABCCA0054Z1ZZ,,tesseract_ocr,"ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24,00"
+image,SYN-0054,SYN-0054.jpg,recipient_gstin,09ABCCA9001Z1ZU,,tesseract_ocr,"ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24,00"
+image,SYN-0054,SYN-0054.jpg,invoice_number,SYN/2026-27/0054,,tesseract_ocr,"ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24,00"
+image,SYN-0054,SYN-0054.jpg,invoice_date,26-02-2027,,tesseract_ocr,"ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24,00"
+image,SYN-0054,SYN-0054.jpg,place_of_supply_state_code,09,,tesseract_ocr,"ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24,00"
+image,SYN-0054,SYN-0054.jpg,taxable_value,1800.00,,tesseract_ocr,"ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24,00"
+image,SYN-0054,SYN-0054.jpg,cgst_amount,162.00,,tesseract_ocr,"ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24,00"
+image,SYN-0054,SYN-0054.jpg,sgst_amount,162.00,,tesseract_ocr,"ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24,00"
+image,SYN-0054,SYN-0054.jpg,igst_amount,0.00,,tesseract_ocr,"ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24,00"
+image,SYN-0054,SYN-0054.jpg,cess_amount,0.00,,tesseract_ocr,"ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24,00"
+image,SYN-0054,SYN-0054.jpg,total_amount,2124.00,,tesseract_ocr,"ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24,00"
+image,SYN-0054,SYN-0054.jpg,description,Industrial Bearings,,tesseract_ocr,"ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24,00"
+image,SYN-0054,SYN-0054.jpg,hsn_sac,8542,,tesseract_ocr,"ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24,00"
+image,SYN-0054,SYN-0054.jpg,quantity,1,,tesseract_ocr,"ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24,00"
+image,SYN-0054,SYN-0054.jpg,unit_price,1800.00,,tesseract_ocr,"ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24,00"
+image,SYN-0055,SYN-0055.jpg,supplier_gstin,09ABCCA0055Z1ZY,O9ABCCA0055Z1ZY,tesseract_ocr,
+image,SYN-0055,SYN-0055.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0056,SYN-0056.jpg,supplier_gstin,09ABCCA0056Z1ZX,O9ABCCA0056Z1ZX,tesseract_ocr,
+image,SYN-0057,SYN-0057.jpg,supplier_gstin,09ABCCA0057Z1ZW,O9ABCCA0057Z1ZW,tesseract_ocr,
+image,SYN-0058,SYN-0058.jpg,supplier_gstin,09ABCCA0058Z1ZV,O9ABCCA0058Z1ZV,tesseract_ocr,
+image,SYN-0058,SYN-0058.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCAG001Z1ZU,tesseract_ocr,
+image,SYN-0059,SYN-0059.jpg,supplier_gstin,09ABCCA0059Z1ZU,O9ABCCA0059Z1ZU,tesseract_ocr,
+image,SYN-0060,SYN-0060.jpg,supplier_gstin,09ABCCA0060Z1Z1,O9ABCCA0060Z1Z1,tesseract_ocr,
+image,SYN-0061,SYN-0061.jpg,supplier_name,Orion Manufacturing Ltd 061,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24.00
+image,SYN-0061,SYN-0061.jpg,supplier_gstin,09ABCCA0061Z1Z0,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24.00
+image,SYN-0061,SYN-0061.jpg,recipient_gstin,09ABCCA9001Z1ZU,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24.00
+image,SYN-0061,SYN-0061.jpg,invoice_number,SYN/2026-27/0061,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24.00
+image,SYN-0061,SYN-0061.jpg,invoice_date,15-05-2026,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24.00
+image,SYN-0061,SYN-0061.jpg,place_of_supply_state_code,09,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24.00
+image,SYN-0061,SYN-0061.jpg,taxable_value,1800.00,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24.00
+image,SYN-0061,SYN-0061.jpg,cgst_amount,162.00,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24.00
+image,SYN-0061,SYN-0061.jpg,sgst_amount,162.00,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24.00
+image,SYN-0061,SYN-0061.jpg,igst_amount,0.00,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24.00
+image,SYN-0061,SYN-0061.jpg,cess_amount,0.00,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24.00
+image,SYN-0061,SYN-0061.jpg,total_amount,2124.00,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24.00
+image,SYN-0061,SYN-0061.jpg,description,Electronic Components,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24.00
+image,SYN-0061,SYN-0061.jpg,hsn_sac,8471,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24.00
+image,SYN-0061,SYN-0061.jpg,quantity,1,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24.00
+image,SYN-0061,SYN-0061.jpg,unit_price,1800.00,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 21 24.00
+image,SYN-0062,SYN-0062.jpg,supplier_gstin,09ABCCA0062Z1ZZ,09ABCCA00622122,tesseract_ocr,
+image,SYN-0062,SYN-0062.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0063,SYN-0063.jpg,supplier_gstin,09ABCCA0063Z1ZY,O9ABCCA0063Z1ZY,tesseract_ocr,
+image,SYN-0064,SYN-0064.jpg,supplier_gstin,09ABCCA0064Z1ZX,O9ABCCA0064Z1ZX,tesseract_ocr,
+image,SYN-0065,SYN-0065.jpg,supplier_gstin,09ABCCA0065Z1ZW,O9ABCCA0065Z1ZW,tesseract_ocr,
+image,SYN-0066,SYN-0066.jpg,supplier_gstin,09ABCCA0066Z1ZV,O9ABCCA0066Z1ZV,tesseract_ocr,
+image,SYN-0066,SYN-0066.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0067,SYN-0067.jpg,supplier_gstin,09ABCCA0067Z1ZU,O9ABCCA0067Z1ZU,tesseract_ocr,
+image,SYN-0067,SYN-0067.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0068,SYN-0068.jpg,supplier_gstin,09ABCCA0068Z1ZT,O9ABCCA0068Z12T,tesseract_ocr,
+image,SYN-0069,SYN-0069.jpg,supplier_gstin,09ABCCA0069Z1ZS,O9ABCCA0069Z1ZS.,tesseract_ocr,
+image,SYN-0069,SYN-0069.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0070,SYN-0070.jpg,supplier_gstin,09ABCCA0070Z1ZZ,O9ABCCA0070Z12ZZ,tesseract_ocr,
+image,SYN-0070,SYN-0070.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCAS001 ZiZU,tesseract_ocr,
+image,SYN-0071,SYN-0071.jpg,supplier_gstin,09ABCCA0071Z1ZY,O9ABCCA0071Z1ZY,tesseract_ocr,
+image,SYN-0071,SYN-0071.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0072,SYN-0072.jpg,supplier_gstin,09ABCCA0072Z1ZX,O9ABCCA0072Z1ZX,tesseract_ocr,
+image,SYN-0073,SYN-0073.jpg,supplier_gstin,09ABCCA0073Z1ZW,O9ABCCA0073Z1ZW,tesseract_ocr,
+image,SYN-0073,SYN-0073.jpg,recipient_gstin,09ABCCA9001Z1ZU,0O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0074,SYN-0074.jpg,supplier_gstin,09ABCCA0074Z1ZV,O9ABCCA0074Z1ZV,tesseract_ocr,
+image,SYN-0074,SYN-0074.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0075,SYN-0075.jpg,supplier_gstin,09ABCCA0075Z1ZU,O9ABCCA0075Z1ZU,tesseract_ocr,
+image,SYN-0076,SYN-0076.jpg,supplier_gstin,09ABCCA0076Z1ZT,O9ABCCA0076Z12ZT,tesseract_ocr,
+image,SYN-0076,SYN-0076.jpg,recipient_gstin,27ABCCA9002Z1ZV,27ABCCA900221ZV,tesseract_ocr,
+image,SYN-0077,SYN-0077.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA900121ZU,tesseract_ocr,
+image,SYN-0077,SYN-0077.jpg,total_amount,885.00,88500,tesseract_ocr,
+image,SYN-0078,SYN-0078.jpg,supplier_name,Apex Engineering Works 078,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0078,SYN-0078.jpg,supplier_gstin,09ABCCA0078Z1ZR,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0078,SYN-0078.jpg,recipient_gstin,09ABCCA9001Z1ZU,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0078,SYN-0078.jpg,invoice_number,SYN/2026-27/0078,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0078,SYN-0078.jpg,invoice_date,03-04-2026,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0078,SYN-0078.jpg,place_of_supply_state_code,09,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0078,SYN-0078.jpg,taxable_value,1000.00,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0078,SYN-0078.jpg,cgst_amount,90.00,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0078,SYN-0078.jpg,sgst_amount,90.00,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0078,SYN-0078.jpg,igst_amount,0.00,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0078,SYN-0078.jpg,cess_amount,0.00,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0078,SYN-0078.jpg,total_amount,1180.00,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0078,SYN-0078.jpg,description,Industrial Bearings,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0078,SYN-0078.jpg,hsn_sac,8482,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0078,SYN-0078.jpg,quantity,2,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0078,SYN-0078.jpg,unit_price,500.00,,tesseract_ocr,ValueError: Invalid numeric value for 'TOTAL AMOUNT': 1 180.00
+image,SYN-0079,SYN-0079.jpg,supplier_gstin,09ABCCA0079Z1ZQ,99ABCCAN079Z1ZQ,tesseract_ocr,
+image,SYN-0079,SYN-0079.jpg,recipient_gstin,09ABCCA9001Z1ZU,09ABCCA9001Z12U,tesseract_ocr,
+image,SYN-0080,SYN-0080.jpg,supplier_gstin,09ABCCA0080Z1ZX,O9ABCCA0080Z1ZX,tesseract_ocr,
+image,SYN-0081,SYN-0081.jpg,supplier_gstin,09ABCCA0081Z1ZX,O9ABCCA0081Z1ZX,tesseract_ocr,
+image,SYN-0081,SYN-0081.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0082,SYN-0082.jpg,supplier_gstin,09ABCCA0082Z1ZW,O9ABCCA008271ZW,tesseract_ocr,
+image,SYN-0082,SYN-0082.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0083,SYN-0083.jpg,supplier_gstin,09ABCCA0083Z1ZV,O9ABCCA0083Z1ZV,tesseract_ocr,
+image,SYN-0084,SYN-0084.jpg,supplier_gstin,09ABCCA0084Z1ZU,O9ABCCA0084Z1ZU,tesseract_ocr,
+image,SYN-0085,SYN-0085.jpg,supplier_gstin,09ABCCA0085Z1ZT,O9ABCCA0085Z1ZT,tesseract_ocr,
+image,SYN-0085,SYN-0085.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0086,SYN-0086.jpg,supplier_gstin,09ABCCA0086Z1ZS,O9ABCCA0086Z1ZS,tesseract_ocr,
+image,SYN-0086,SYN-0086.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0088,SYN-0088.jpg,supplier_gstin,09ABCCA0088Z1ZQ,O9ABCCA0088Z1ZQ,tesseract_ocr,
+image,SYN-0088,SYN-0088.jpg,recipient_gstin,09ABCCA9001Z1ZU,099ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0089,SYN-0089.jpg,supplier_name,Aster Components Pvt Ltd 089,Aster Components Pvt Lid 089,tesseract_ocr,
+image,SYN-0089,SYN-0089.jpg,recipient_gstin,09ABCCA9001Z1ZU,0SABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0090,SYN-0090.jpg,supplier_gstin,09ABCCA0090Z1ZW,O9AABCCA0090Z1ZW,tesseract_ocr,
+image,SYN-0090,SYN-0090.jpg,recipient_gstin,09ABCCA9001Z1ZU,099ABCCA9001Z12U,tesseract_ocr,
+image,SYN-0091,SYN-0091.jpg,supplier_gstin,09ABCCA0091Z1ZV,09ABCCA0091Z12V,tesseract_ocr,
+image,SYN-0091,SYN-0091.jpg,recipient_gstin,09ABCCA9001Z1ZU,09ABCCA900121ZU,tesseract_ocr,
+image,SYN-0092,SYN-0092.jpg,supplier_gstin,09ABCCA0092Z1ZU,O9ABCCA0092Z1ZU,tesseract_ocr,
+image,SYN-0092,SYN-0092.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCAg001Z1ZU,tesseract_ocr,
+image,SYN-0092,SYN-0092.jpg,description,Steel Fasteners,Stee! Fasteners,tesseract_ocr,
+image,SYN-0094,SYN-0094.jpg,supplier_gstin,09ABCCA0094Z1ZS,O9ABCCA0094Z1ZS,tesseract_ocr,
+image,SYN-0094,SYN-0094.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0095,SYN-0095.jpg,supplier_gstin,09ABCCA0095Z1ZR,O9ABCCA0095Z1ZR,tesseract_ocr,
+image,SYN-0096,SYN-0096.jpg,supplier_gstin,09ABCCA0096Z1ZQ,O9ABCCA0096Z1ZQ,tesseract_ocr,
+image,SYN-0096,SYN-0096.jpg,recipient_gstin,09ABCCA9001Z1ZU,099ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0097,SYN-0097.jpg,supplier_gstin,09ABCCA0097Z1ZP,O9ABCCA0097Z1ZP,tesseract_ocr,
+image,SYN-0097,SYN-0097.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0098,SYN-0098.jpg,supplier_gstin,09ABCCA0098Z1ZO,O9ABCCA0098Z1ZO,tesseract_ocr,
+image,SYN-0098,SYN-0098.jpg,recipient_gstin,09ABCCA9001Z1ZU,0O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0099,SYN-0099.jpg,supplier_gstin,09ABCCA0099Z1ZN,O9ABCCAON99Z1 ZN,tesseract_ocr,
+image,SYN-0099,SYN-0099.jpg,recipient_gstin,09ABCCA9001Z1ZU,09ABCCAg001Z1ZU,tesseract_ocr,
+image,SYN-0100,SYN-0100.jpg,supplier_gstin,09ABCCA0100Z1ZD,O9ABCCA0100Z1ZD,tesseract_ocr,
+image,SYN-0100,SYN-0100.jpg,recipient_gstin,09ABCCA9001Z1ZU,099ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0101,SYN-0101.jpg,supplier_gstin,09ABCCA0101Z1ZB,099ABCCA0101Z1ZB,tesseract_ocr,
+image,SYN-0101,SYN-0101.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0102,SYN-0102.jpg,supplier_gstin,09ABCCA0102Z1ZA,O9ABCCA0102Z1ZA,tesseract_ocr,
+image,SYN-0102,SYN-0102.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0103,SYN-0103.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0104,SYN-0104.jpg,supplier_gstin,09ABCCA0104Z1Z8,O8ABCCA01 042128,tesseract_ocr,
+image,SYN-0104,SYN-0104.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0105,SYN-0105.jpg,supplier_gstin,09ABCCA0105Z1Z7,O9ABCCA0105Z127,tesseract_ocr,
+image,SYN-0105,SYN-0105.jpg,recipient_gstin,09ABCCA9001Z1ZU,0O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0106,SYN-0106.jpg,supplier_gstin,09ABCCA0106Z1Z6,O9ABCCA0106Z1Z6,tesseract_ocr,
+image,SYN-0106,SYN-0106.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0107,SYN-0107.jpg,supplier_gstin,09ABCCA0107Z1Z5,O9ABCCA0107Z1Z5,tesseract_ocr,
+image,SYN-0108,SYN-0108.jpg,supplier_gstin,09ABCCA0108Z1Z4,O9ABCCA01082124,tesseract_ocr,
+image,SYN-0109,SYN-0109.jpg,supplier_gstin,09ABCCA0109Z1Z3,O9ABCCA01092123,tesseract_ocr,
+image,SYN-0109,SYN-0109.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0110,SYN-0110.jpg,supplier_gstin,09ABCCA0110Z1ZA,09ABCCA01102Z1ZA,tesseract_ocr,
+image,SYN-0110,SYN-0110.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0111,SYN-0111.jpg,supplier_gstin,09ABCCA0111Z1Z9,O9ABCCAO1112Z1Z9,tesseract_ocr,
+image,SYN-0111,SYN-0111.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0111,SYN-0111.jpg,invoice_number,SYN/2026-27/0111,SYN/2026-27/011 1,tesseract_ocr,
+image,SYN-0112,SYN-0112.jpg,supplier_gstin,09ABCCA0112Z1Z8,O9ABCCA01 122128,tesseract_ocr,
+image,SYN-0112,SYN-0112.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001 Z1ZU,tesseract_ocr,
+image,SYN-0113,SYN-0113.jpg,supplier_gstin,09ABCCA0113Z1Z7,O9ABCCA01 13Z12Z7,tesseract_ocr,
+image,SYN-0114,SYN-0114.jpg,supplier_gstin,09ABCCA0114Z1Z6,O9ABCCAO1 14Z1Z6,tesseract_ocr,
+image,SYN-0114,SYN-0114.jpg,recipient_gstin,09ABCCA9001Z1ZU,09ABCCA9001Z1 zu,tesseract_ocr,
+image,SYN-0115,SYN-0115.jpg,supplier_gstin,09ABCCA0115Z1Z5,O9ABCCA0115Z1Z5,tesseract_ocr,
+image,SYN-0115,SYN-0115.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0117,SYN-0117.jpg,supplier_name,Orion Manufacturing Ltd 117,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0117,SYN-0117.jpg,supplier_gstin,09ABCCA0117Z1Z3,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0117,SYN-0117.jpg,recipient_gstin,09ABCCA9001Z1ZU,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0117,SYN-0117.jpg,invoice_number,SYN/2026-27/0117,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0117,SYN-0117.jpg,invoice_date,02-05-2026,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0117,SYN-0117.jpg,place_of_supply_state_code,09,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0117,SYN-0117.jpg,taxable_value,1250.00,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0117,SYN-0117.jpg,cgst_amount,0.00,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0117,SYN-0117.jpg,sgst_amount,0.00,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0117,SYN-0117.jpg,igst_amount,225.00,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0117,SYN-0117.jpg,cess_amount,0.00,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0117,SYN-0117.jpg,total_amount,1475.00,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0117,SYN-0117.jpg,description,Steel Fasteners,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0117,SYN-0117.jpg,hsn_sac,8504,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0117,SYN-0117.jpg,quantity,5,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0117,SYN-0117.jpg,unit_price,250.00,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0118,SYN-0118.jpg,supplier_gstin,09ABCCA0118Z1Z2,O9ABCCA0118Z1Z2,tesseract_ocr,
+image,SYN-0118,SYN-0118.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0119,SYN-0119.jpg,supplier_gstin,09ABCCA0119Z1Z1,O9ABCCA0119Z1Z1,tesseract_ocr,
+image,SYN-0119,SYN-0119.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0120,SYN-0120.jpg,supplier_gstin,09ABCCA0120Z1Z8,O9ABCCA012021Z8,tesseract_ocr,
+image,SYN-0120,SYN-0120.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0121,SYN-0121.jpg,supplier_gstin,09ABCCA0121Z1Z7,O9ABCCA01212127,tesseract_ocr,
+image,SYN-0121,SYN-0121.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0122,SYN-0122.jpg,supplier_gstin,09ABCCA0122Z1Z6,09ABCCA012221Z6,tesseract_ocr,
+image,SYN-0122,SYN-0122.jpg,recipient_gstin,09ABCCA9001Z1ZU,09ABCCA9001Z1 ZU,tesseract_ocr,
+image,SYN-0123,SYN-0123.jpg,supplier_name,Nova Electronics Pvt Ltd 123,Nova Electronics Pvt Ltd 128,tesseract_ocr,
+image,SYN-0123,SYN-0123.jpg,supplier_gstin,09ABCCA0123Z1Z5,09ABCCA012321Z5,tesseract_ocr,
+image,SYN-0124,SYN-0124.jpg,supplier_gstin,09ABCCA0124Z1Z4,O9ABCCA012421Z4,tesseract_ocr,
+image,SYN-0125,SYN-0125.jpg,supplier_gstin,09ABCCA0125Z1Z3,O9ABCCA0125Z1Z3,tesseract_ocr,
+image,SYN-0125,SYN-0125.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU.,tesseract_ocr,
+image,SYN-0126,SYN-0126.jpg,supplier_gstin,09ABCCA0126Z1Z2,O9ABCCA0126Z1Z2,tesseract_ocr,
+image,SYN-0126,SYN-0126.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0127,SYN-0127.jpg,supplier_gstin,09ABCCA0127Z1Z1,O9ABCCA0127Z1Z1,tesseract_ocr,
+image,SYN-0127,SYN-0127.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0128,SYN-0128.jpg,supplier_gstin,09ABCCA0128Z1Z0,O9ABCCA0128Z1Z0,tesseract_ocr,
+image,SYN-0128,SYN-0128.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0129,SYN-0129.jpg,supplier_gstin,09ABCCA0129Z1ZZ,O9ABCCA0129Z12ZZ,tesseract_ocr,
+image,SYN-0130,SYN-0130.jpg,supplier_gstin,09ABCCA0130Z1Z6,O9ABCCA0130Z1Z6,tesseract_ocr,
+image,SYN-0130,SYN-0130.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0131,SYN-0131.jpg,supplier_gstin,09ABCCA0131Z1Z5,O9ABCCA0131Z1Z5,tesseract_ocr,
+image,SYN-0131,SYN-0131.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0132,SYN-0132.jpg,supplier_name,Prime Trading Company 132,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0132,SYN-0132.jpg,supplier_gstin,09ABCCA0132Z1Z4,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0132,SYN-0132.jpg,recipient_gstin,09ABCCA9001Z1ZU,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0132,SYN-0132.jpg,invoice_number,SYN/2026-27/0132,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0132,SYN-0132.jpg,invoice_date,11-04-2026,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0132,SYN-0132.jpg,place_of_supply_state_code,09,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0132,SYN-0132.jpg,taxable_value,6000.00,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0132,SYN-0132.jpg,cgst_amount,540.00,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0132,SYN-0132.jpg,sgst_amount,540.00,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0132,SYN-0132.jpg,igst_amount,0.00,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0132,SYN-0132.jpg,cess_amount,0.00,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0132,SYN-0132.jpg,total_amount,7180.00,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0132,SYN-0132.jpg,description,Industrial Machinery,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0132,SYN-0132.jpg,hsn_sac,8504,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0132,SYN-0132.jpg,quantity,5,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0132,SYN-0132.jpg,unit_price,1200.00,,tesseract_ocr,ValueError: Invalid numeric value for 'Quantity': §
+image,SYN-0133,SYN-0133.jpg,supplier_gstin,09ABCCA0133Z1Z3,O9ABCCA0133Z1Z3,tesseract_ocr,
+image,SYN-0133,SYN-0133.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0134,SYN-0134.jpg,supplier_gstin,09ABCCA0134Z1Z2,O9ABCCA0134Z1Z2,tesseract_ocr,
+image,SYN-0134,SYN-0134.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0135,SYN-0135.jpg,supplier_gstin,09ABCCA0135Z1Z1,O9ABCCA0135Z1Z1,tesseract_ocr,
+image,SYN-0136,SYN-0136.jpg,supplier_gstin,09ABCCA0136Z1Z0,O9ABCCA0136Z1Z0,tesseract_ocr,
+image,SYN-0136,SYN-0136.jpg,recipient_gstin,09ABCCA9001Z1ZU,089ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0137,SYN-0137.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0138,SYN-0138.jpg,supplier_gstin,09ABCCA0138Z1ZY,O9ABCCA0138Z1ZY,tesseract_ocr,
+image,SYN-0138,SYN-0138.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0139,SYN-0139.jpg,supplier_gstin,09ABCCA0139Z1ZX,O9ABCCA01 39Z1ZX,tesseract_ocr,
+image,SYN-0139,SYN-0139.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1 ZU,tesseract_ocr,
+image,SYN-0140,SYN-0140.jpg,supplier_gstin,09ABCCA0140Z1Z4,0O9ABCCA0140Z124,tesseract_ocr,
+image,SYN-0140,SYN-0140.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0141,SYN-0141.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCAQ001Z1ZU,tesseract_ocr,
+image,SYN-0141,SYN-0141.jpg,cess_amount,0.00,,tesseract_ocr,
+image,SYN-0142,SYN-0142.jpg,supplier_gstin,09ABCCA0002Z1ZB,O9ABCCA0002Z1ZB,tesseract_ocr,
+image,SYN-0142,SYN-0142.jpg,recipient_gstin,09ABCCA9001Z1ZU,0O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0143,SYN-0143.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0144,SYN-0144.jpg,supplier_gstin,09ABCCA0004Z1Z9,O9ABCCA0004Z2129,tesseract_ocr,
+image,SYN-0145,SYN-0145.jpg,supplier_gstin,09ABCCA0005Z1Z8,O9ABCCA0005Z1Z8,tesseract_ocr,
+image,SYN-0145,SYN-0145.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0146,SYN-0146.jpg,supplier_gstin,09ABCCA0006Z1Z7,O9ABCCA0006Z1Z7,tesseract_ocr,
+image,SYN-0146,SYN-0146.jpg,recipient_gstin,09ABCCA9001Z1ZU,O9ABCCA9001Z1ZU,tesseract_ocr,
+image,SYN-0147,SYN-0147.jpg,supplier_gstin,09ABCCA0007Z1Z6,O9ABCCA000721Z6,tesseract_ocr,
+image,SYN-0148,SYN-0148.jpg,supplier_gstin,09ABCCA0008Z1Z5,O9ABCCA0008Z1Z5,tesseract_ocr,
+image,SYN-0148,SYN-0148.jpg,recipient_gstin,27ABCCA9002Z1ZV,27ABCCA900221ZV,tesseract_ocr,
+image,SYN-0149,SYN-0149.jpg,supplier_gstin,09ABCCA0009Z1Z4,09ABCCA0009Z124,tesseract_ocr,

@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | GST Invoice Inbox</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 245px;
+            flex-shrink: 0;
+            background: #142b4a;
+            color: white;
+            padding: 25px 16px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: bold;
+            padding: 0 12px;
+            margin-bottom: 35px;
+        }
+
+        .brand span {
+            color: #7db4ff;
+        }
+
+        .nav-label {
+            padding: 0 12px;
+            margin: 15px 0 10px;
+            color: #91a4bd;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 13px 12px;
+            margin-bottom: 5px;
+            border-radius: 7px;
+            color: #dce7f5;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #24466e;
+            color: white;
+        }
+
+        .nav-link.active {
+            border-left: 3px solid #60a5fa;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            border-top: 1px solid #34506e;
+            padding-top: 18px;
+        }
+
+        .logout-button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 7px;
+            background: #24466e;
+            color: white;
+            cursor: pointer;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .export-button {
+            display: block;
+            width: 100%;
+            padding: 12px 14px;
+            background: #2459a6;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .export-button:hover:not(:disabled) {
+            background: #194782;
+        }
+
+        .export-button:disabled {
+            background: #cbd5e1;
+            color: #64748b;
+            cursor: not-allowed;
+        }
+
+        .logout-button:hover {
+            background: #365b85;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-area {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .topbar {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid #e5eaf1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 32px;
+        }
+
+        .topbar-title {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-info strong {
+            display: block;
+            font-size: 14px;
+        }
+
+        .user-info small {
+            color: #718096;
+        }
+
+        .content {
+            max-width: 1450px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            margin: 0 0 7px;
+            font-size: 26px;
+        }
+
+        .page-heading p {
+            margin: 0;
+            color: #718096;
+            font-size: 14px;
+        }
+
+        /* FILTERS */
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: end;
+            padding: 20px;
+            background: white;
+            border: 1px solid #e6eaf0;
+            border-radius: 11px;
+            margin-bottom: 24px;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 7px;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        select {
+            min-width: 200px;
+            padding: 11px;
+            border: 1px solid #d6deea;
+            border-radius: 7px;
+            background: white;
+            color: #172033;
+        }
+
+        button,
+        .button {
+            display: inline-block;
+            padding: 11px 17px;
+            border: none;
+            border-radius: 7px;
+            background: #2459a6;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        button:hover,
+        .button:hover {
+            background: #194782;
+        }
+
+        .button-secondary {
+            background: #e8eef7;
+            color: #334155;
+        }
+
+        .button-secondary:hover {
+            background: #dbe5f2;
+        }
+
+        /* STATISTICS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 17px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            padding: 21px;
+            background: white;
+            border: 1px solid #e6eaf0;
+            border-radius: 11px;
+        }
+
+        .card-label {
+            color: #718096;
+            font-size: 13px;
+        }
+
+        .card-number {
+            margin: 14px 0 8px;
+            font-size: 31px;
+            font-weight: bold;
+        }
+
+        .card-note {
+            color: #8b95a5;
+            font-size: 12px;
+        }
+
+        .blue {
+            color: #2563eb;
+        }
+
+        .green {
+            color: #15803d;
+        }
+
+        .red {
+            color: #dc2626;
+        }
+
+        .orange {
+            color: #b45309;
+        }
+
+        /* PANELS */
+
+        .panels {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+
+        .panel {
+            min-width: 0;
+            padding: 22px;
+            margin-bottom: 20px;
+            background: white;
+            border: 1px solid #e6eaf0;
+            border-radius: 11px;
+        }
+
+        .panel h3 {
+            margin: 0 0 20px;
+            font-size: 16px;
+        }
+
+        .status-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 14px;
+        }
+
+        .status-row:last-child {
+            border-bottom: none;
+        }
+
+        .status-count {
+            font-weight: bold;
+        }
+
+        /* MONTHLY TREND */
+
+        .trend-row {
+            margin: 20px 0;
+        }
+
+        .trend-label {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .bar {
+            height: 10px;
+            background: #e8edf5;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: #3978d6;
+            border-radius: 20px;
+        }
+
+        /* INVOICES TABLE */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .invoice-table th,
+        .invoice-table td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .invoice-table th {
+            background: #f8fafc;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .invoice-table a {
+            color: #2563eb;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .pill-approved {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .pill-review {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .pill-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .pill-rejected {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .empty {
+            padding: 25px;
+            color: #8490a1;
+            text-align: center;
+        }
+
+        .quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .footer {
+            padding: 15px 0;
+            color: #94a3b8;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        @media(max-width: 1100px) {
+            .cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 800px) {
+            .sidebar {
+                width: 190px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .panels {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 16px;
+            }
+
+            .brand {
+                margin-bottom: 15px;
+            }
+
+            .sidebar-bottom {
+                margin-top: 10px;
+            }
+
+            .topbar {
+                padding: 0 18px;
+            }
+
+            .content {
+                padding: 16px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .page-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .filters {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            select {
+                width: 100%;
+            }
+        }
+
+        /* EXPORT CENTER */
+
+        .export-panel {
+            padding: 24px;
+        }
+
+        .export-description {
+            margin: 0 0 22px;
+            color: #718096;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .export-filter {
+            max-width: 520px;
+            margin-bottom: 25px;
+        }
+
+        .export-filter label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #475569;
+        }
+
+        .export-filter select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d6deea;
+            border-radius: 8px;
+            background: white;
+            font-size: 14px;
+        }
+
+        .export-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .export-card {
+            padding: 20px;
+            border: 1px solid #e5eaf1;
+            border-radius: 10px;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .export-type {
+            display: inline-block;
+            width: fit-content;
+            padding: 5px 9px;
+            border-radius: 5px;
+            background: #eff6ff;
+            color: #2459a6;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 14px;
+        }
+
+        .export-card h4 {
+            margin: 0 0 9px;
+            font-size: 15px;
+        }
+
+        .export-card p {
+            flex: 1;
+            margin: 0 0 20px;
+            color: #718096;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .export-button {
+            width: 100%;
+            padding: 12px 14px;
+            background: #2459a6;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .export-button:hover:not(:disabled) {
+            background: #194782;
+        }
+
+        .export-button:disabled {
+            background: #cbd5e1;
+            color: #64748b;
+            cursor: not-allowed;
+        }
+
+        .export-note {
+            margin-top: 18px;
+            padding: 13px 15px;
+            border-radius: 7px;
+            background: #f8fafc;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        @media(max-width: 1000px) {
+            .export-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                GST <span>INBOX</span>
+            </div>
+
+            <div class="nav-label">Workspace</div>
+
+            <a href="/dashboard" class="nav-link active">
+                Dashboard
+            </a>
+            <a href="/clients/documents/upload" class="nav-link">
+                Upload invoices
+            </a>
+            <a href="/clients/documents/inbox" class="nav-link">
+                Invoice inbox
+            </a>
+
+
+            <a href="/review/queue" class="nav-link">
+                Review Queue
+            </a>
+            <a href="/dashboard#export-center" class="nav-link">
+                Export Center
+            </a>
+
+            <div class="nav-label">Account</div>
+
+            <div class="sidebar-bottom">
+                <form action="/auth/logout-page" method="post">
+                    <button type="submit" class="logout-button">
+                        Sign out
+                    </button>
+                </form>
+            </div>
+
+        </aside>
+
+
+        <div class="main-area">
+
+            <header class="topbar">
+
+                <div class="topbar-title">
+                    GST Invoice Inbox
+                </div>
+
+                <div class="user-info">
+                    <strong>
+                        {{ current_user.full_name }}
+                    </strong>
+                    <small>
+                        {{ current_user.email }}
+                    </small>
+                </div>
+
+            </header>
+
+
+            <main class="content">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Dashboard</h1>
+                        <p>
+                            Monitor document processing, invoice validation
+                            and approval progress.
+                        </p>
+                    </div>
+                </div>
+
+
+                <!-- FILTERS -->
+
+                <form class="filters" method="GET" action="/dashboard">
+
+                    <div class="filter-group">
+                        <label for="client_id">Client workspace</label>
+
+                        <select id="client_id" name="client_id"
+                            onchange="document.getElementById('financial_year_id').value = ''">
+
+                            <option value="">All assigned clients</option>
+
+                            {% for client in clients %}
+                            <option value="{{ client.id }}" {% if selected_client_id==client.id %}selected{% endif %}>
+                                {{ client.name }}
+                            </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="financial_year_id">Financial year</label>
+
+                        <select id="financial_year_id" name="financial_year_id" {% if not selected_client_id
+                            %}disabled{% endif %}>
+
+                            <option value="">All financial years</option>
+
+                            {% for year in financial_years %}
+                            <option value="{{ year.id }}" {% if selected_financial_year_id==year.id %}selected{% endif
+                                %}>
+                                {{ year.label }}
+                            </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <button type="submit">Apply filters</button>
+
+                    <a href="/dashboard" class="button button-secondary">
+                        Clear
+                    </a>
+
+                </form>
+
+
+                <!-- STATISTICS -->
+
+                <section class="cards">
+
+                    <div class="card">
+                        <div class="card-label">Total documents</div>
+                        <div class="card-number blue">{{ total_documents }}</div>
+                        <div class="card-note">Uploaded documents</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-label">Total invoices</div>
+                        <div class="card-number">{{ total_invoices }}</div>
+                        <div class="card-note">Structured invoice records</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-label">Needs review</div>
+                        <div class="card-number red">
+                            {{ invoice_status_counts.needs_review }}
+                        </div>
+                        <div class="card-note">Require staff attention</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-label">Approved invoices</div>
+                        <div class="card-number green">
+                            {{ invoice_status_counts.approved }}
+                        </div>
+                        <div class="card-note">Available for export</div>
+                    </div>
+
+                </section>
+
+
+                <!-- STATUS PANELS -->
+
+                <section class="panels">
+
+                    <div class="panel">
+                        <h3>Document processing</h3>
+
+                        {% for status, count in document_status_counts.items() %}
+                        <div class="status-row">
+                            <span>
+                                {{ status | replace("_", " ") | title }}
+                            </span>
+
+                            <span class="status-count">
+                                {{ count }}
+                            </span>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+
+                    <div class="panel">
+                        <h3>Invoice status</h3>
+
+                        <div class="status-row">
+                            <span>Pending</span>
+                            <strong class="status-count orange">
+                                {{ invoice_status_counts.pending }}
+                            </strong>
+                        </div>
+
+                        <div class="status-row">
+                            <span>Needs review</span>
+                            <strong class="status-count red">
+                                {{ invoice_status_counts.needs_review }}
+                            </strong>
+                        </div>
+
+                        <div class="status-row">
+                            <span>Approved</span>
+                            <strong class="status-count green">
+                                {{ invoice_status_counts.approved }}
+                            </strong>
+                        </div>
+
+                        <div class="status-row">
+                            <span>Rejected</span>
+                            <strong class="status-count">
+                                {{ invoice_status_counts.rejected }}
+                            </strong>
+                        </div>
+
+                        <div class="status-row">
+                            <span>Failed validation rules</span>
+                            <strong class="status-count red">
+                                {{ failed_validation_count }}
+                            </strong>
+                        </div>
+                    </div>
+
+                </section>
+
+
+                <!-- MONTHLY TREND -->
+
+                <section class="panel">
+
+                    <h3>Monthly processing trend</h3>
+
+                    {% if monthly_trend %}
+
+                    {% set maximum = monthly_trend
+                    | map(attribute='invoice_count') | max %}
+
+                    {% for row in monthly_trend %}
+
+                    <div class="trend-row">
+
+                        <div class="trend-label">
+                            <strong>{{ row.month }}</strong>
+
+                            <span>
+                                {{ row.invoice_count }} invoices
+                                · {{ row.approved_count }} approved
+                                · {{ row.review_count }} needs review
+                            </span>
+                        </div>
+
+                        <div class="bar">
+                            <div class="bar-fill"
+                                data-width="{{ (row.invoice_count / maximum * 100) if maximum else 0 }}">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                    {% else %}
+
+                    <div class="empty">
+                        No dated invoices available for this selection.
+                    </div>
+
+                    {% endif %}
+
+                    {% if undated_invoice_count > 0 %}
+                    <p>
+                        Undated invoices:
+                        <strong>{{ undated_invoice_count }}</strong>
+                    </p>
+                    {% endif %}
+
+                </section>
+
+
+                <!-- RECENT INVOICES -->
+
+                <section class="panel">
+
+                    <h3>Recently processed invoices</h3>
+
+                    {% if recent_invoices %}
+
+                    <div class="table-wrapper">
+
+                        <table class="invoice-table">
+
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Invoice number</th>
+                                    <th>Client</th>
+                                    <th>Supplier</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                {% for invoice in recent_invoices %}
+
+                                <tr>
+                                    <td>{{ invoice.id }}</td>
+
+                                    <td>
+                                        {{ invoice.invoice_number or "-" }}
+                                    </td>
+
+                                    <td>
+                                        {{ invoice.client.name }}
+                                    </td>
+
+                                    <td>
+                                        {{ invoice.supplier_name or "-" }}
+                                    </td>
+
+                                    <td>
+                                        {% if invoice.total_amount is not none %}
+                                        ₹{{ invoice.total_amount }}
+                                        {% else %}
+                                        -
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+
+                                        {% if invoice.review_status == "approved" %}
+                                        <span class="pill pill-approved">APPROVED</span>
+
+                                        {% elif invoice.review_status == "needs_review" %}
+                                        <span class="pill pill-review">NEEDS REVIEW</span>
+
+                                        {% elif invoice.review_status == "rejected" %}
+                                        <span class="pill pill-rejected">REJECTED</span>
+
+                                        {% else %}
+                                        <span class="pill pill-pending">PENDING</span>
+                                        {% endif %}
+
+                                    </td>
+
+                                    <td>
+                                        <a href="/review/invoices/{{ invoice.id }}">
+                                            Open
+                                        </a>
+                                    </td>
+
+                                </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    {% else %}
+
+                    <div class="empty">
+                        No invoices available for this selection.
+                    </div>
+
+                    {% endif %}
+
+                </section>
+
+                <!-- EXPORT CENTER -->
+
+                <section class="panel export-panel" id="export-center">
+
+                    <h3>Export Center</h3>
+
+                    <p class="export-description">
+                        Download accounting reports and invoice records
+                        for your selected client and financial year.
+                    </p>
+
+                    
+
+                    <div class="export-grid">
+
+                        <!-- PURCHASE REGISTER -->
+
+                        <div class="export-card">
+
+                            <span class="export-type">CSV FILE</span>
+
+                            <h4>Purchase Register</h4>
+
+                            <p>
+                                Download the purchase register for the
+                                selected client's financial year.
+                                Suitable for spreadsheet-based review.
+                            </p>
+
+                            {% if selected_client_id and selected_financial_year_id %}
+
+                            <a class="export-button"
+                                href="/exports/clients/{{ selected_client_id }}/financial-years/{{ selected_financial_year_id }}/purchase-register.csv">
+                                Download Purchase Register
+                            </a>
+
+                            {% else %}
+
+                            <button class="export-button" disabled>
+                                Select client and financial year
+                            </button>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- MONTHLY PURCHASE REGISTER -->
+
+                        <div class="export-card">
+
+                            <span class="export-type">CSV FILE</span>
+
+                            <h4>Monthly Purchase Register</h4>
+
+                            <p>
+                                Download purchase records in a monthly
+                                reporting format for accounting and
+                                period-wise analysis.
+                            </p>
+
+                            {% if selected_client_id and selected_financial_year_id %}
+
+                            <a class="export-button"
+                                href="/exports/clients/{{ selected_client_id }}/financial-years/{{ selected_financial_year_id }}/monthly-purchase-register.csv">
+                                Download Monthly Register
+                            </a>
+
+                            {% else %}
+
+                            <button class="export-button" disabled>
+                                Select client and financial year
+                            </button>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- TALLY XML -->
+
+                        <div class="export-card">
+
+                            <span class="export-type">XML FILE</span>
+
+                            <h4>Tally Purchase Vouchers</h4>
+
+                            <p>
+                                Download purchase voucher data in XML
+                                format for import into a compatible
+                                Tally installation.
+                            </p>
+
+                            {% if selected_client_id and selected_financial_year_id %}
+
+                            <a class="export-button"
+                                href="/exports/clients/{{ selected_client_id }}/financial-years/{{ selected_financial_year_id }}/purchase-vouchers.xml">
+                                Download Tally XML
+                            </a>
+
+                            {% else %}
+
+                            <button class="export-button" disabled>
+                                Select client and financial year
+                            </button>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="export-note">
+                        Select a client and financial year before downloading.
+                        The exported records follow the existing application's
+                        export and approval rules.
+                    </div>
+
+                </section>
+
+
+
+                <!-- QUICK ACTIONS -->
+
+                <section class="panel">
+
+                    <h3>Quick actions</h3>
+
+                    <div class="quick-actions">
+
+                        <a href="/review/queue" class="button">
+                            Open review queue
+                        </a>
+                        <a href="/clients/documents/inbox" class="button">
+                            Open invoice inbox
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+                <div class="footer">
+                    GST Invoice Inbox · Invoice processing and management
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

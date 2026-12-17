@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Invoice Details | GST Invoice Inbox</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #1f2937;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .status {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .container {
+            padding: 25px;
+        }
+
+        .heading {
+            margin-bottom: 20px;
+        }
+
+        .heading h1 {
+            margin: 0 0 8px;
+            font-size: 25px;
+        }
+
+        .heading p {
+            color: #64748b;
+            margin: 0;
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid #e5e7eb;
+            font-weight: bold;
+        }
+
+        iframe {
+            width: 100%;
+            height: 700px;
+            border: none;
+        }
+
+        .details {
+            padding: 20px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            color: #64748b;
+            margin: 20px 0 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .section-title:first-child {
+            margin-top: 0;
+        }
+
+        .field {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 14px;
+        }
+
+        .field span:first-child {
+            color: #64748b;
+        }
+
+        .field strong {
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th, td {
+            padding: 11px 8px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            color: #64748b;
+            background: #f8fafc;
+        }
+
+        .amount {
+            font-size: 18px;
+            font-weight: bold;
+            color: #166534;
+            margin-top: 15px;
+        }
+
+        .muted {
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media (max-width: 900px) {
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+
+            iframe {
+                height: 550px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<header>
+    <h2>GST Invoice Inbox</h2>
+
+    <span class="status">
+        {{ invoice.review_status | upper }}
+    </span>
+</header>
+
+
+<div class="container">
+
+    <div class="heading">
+
+        <h1>Invoice Details</h1>
+
+        <p>
+            Document: {{ document.original_filename }}
+            |
+            Invoice ID: {{ invoice.id }}
+        </p>
+
+    </div>
+
+
+    <div class="workspace">
+
+        <!-- LEFT: ORIGINAL PDF -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+                Original Invoice
+            </div>
+
+            <iframe
+                src="/documents/{{ document.id }}/file"
+                title="Original invoice PDF">
+            </iframe>
+
+        </section>
+
+
+        <!-- RIGHT: EXTRACTED FIELDS -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+                Extracted Information
+            </div>
+
+            <div class="details">
+
+                <div class="section-title">
+                    Supplier Information
+                </div>
+
+                <div class="field">
+                    <span>Supplier Name</span>
+                    <strong>
+                        {{ invoice.supplier_name or "Not extracted" }}
+                    </strong>
+                </div>
+
+                <div class="field">
+                    <span>Supplier GSTIN</span>
+                    <strong>
+                        {{ invoice.supplier_gstin or "Not extracted" }}
+                    </strong>
+                </div>
+
+                <div class="field">
+                    <span>Recipient GSTIN</span>
+                    <strong>
+                        {{ invoice.recipient_gstin or "Not extracted" }}
+                    </strong>
+                </div>
+
+
+                <div class="section-title">
+                    Invoice Information
+                </div>
+
+                <div class="field">
+                    <span>Invoice Number</span>
+                    <strong>
+                        {{ invoice.invoice_number or "Not extracted" }}
+                    </strong>
+                </div>
+
+                <div class="field">
+                    <span>Invoice Date</span>
+                    <strong>
+                        {{ invoice.invoice_date or "Not extracted" }}
+                    </strong>
+                </div>
+
+                <div class="field">
+                    <span>Place of Supply Code</span>
+                    <strong>
+                        {{ invoice.place_of_supply_state_code or "Not extracted" }}
+                    </strong>
+                </div>
+
+
+                <div class="section-title">
+                    Tax Information
+                </div>
+
+                <div class="field">
+                    <span>Taxable Value</span>
+                    <strong>
+                        {{ invoice.taxable_value if invoice.taxable_value is not none else "Not extracted" }}
+                    </strong>
+                </div>
+
+                <div class="field">
+                    <span>CGST</span>
+                    <strong>
+                        {{ invoice.cgst_amount if invoice.cgst_amount is not none else "Not extracted" }}
+                    </strong>
+                </div>
+
+                <div class="field">
+                    <span>SGST</span>
+                    <strong>
+                        {{ invoice.sgst_amount if invoice.sgst_amount is not none else "Not extracted" }}
+                    </strong>
+                </div>
+
+                <div class="field">
+                    <span>IGST</span>
+                    <strong>
+                        {{ invoice.igst_amount if invoice.igst_amount is not none else "Not extracted" }}
+                    </strong>
+                </div>
+
+                <div class="field">
+                    <span>Cess</span>
+                    <strong>
+                        {{ invoice.cess_amount if invoice.cess_amount is not none else "Not extracted" }}
+                    </strong>
+                </div>
+
+                <div class="amount">
+                    Total:
+                    {{ invoice.total_amount if invoice.total_amount is not none else "Not extracted" }}
+                </div>
+
+
+                <div class="section-title">
+                    Line Items
+                </div>
+
+                {% if invoice.line_items %}
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>HSN</th>
+                                <th>Quantity</th>
+                                <th>Taxable Value</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in invoice.line_items %}
+
+                                <tr>
+                                    <td>{{ item.description }}</td>
+                                    <td>{{ item.hsn_sac or "-" }}</td>
+                                    <td>{{ item.quantity if item.quantity is not none else "-" }}</td>
+                                    <td>{{ item.taxable_value if item.taxable_value is not none else "-" }}</td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                {% else %}
+
+                    <p class="muted">
+                        No line items were extracted.
+                    </p>
+
+                {% endif %}
+
+
+                <p class="muted" style="margin-top: 25px;">
+                    Extraction method: {{ invoice.extraction_method }}
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+</body>
+</html>

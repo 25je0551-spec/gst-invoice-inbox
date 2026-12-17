@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Inbox | GST Invoice Inbox</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        .layout { display: flex; min-height: 100vh; }
+
+        .sidebar {
+            width: 245px;
+            flex-shrink: 0;
+            background: #142b4a;
+            color: white;
+            padding: 25px 16px;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: bold;
+            margin: 0 12px 35px;
+        }
+
+        .brand span { color: #7db4ff; }
+
+        .nav-label {
+            margin: 22px 12px 10px;
+            color: #91a4bd;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 13px 12px;
+            margin-bottom: 5px;
+            border-radius: 7px;
+            color: #dce7f5;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #24466e;
+            color: white;
+        }
+
+        .main-area { flex: 1; min-width: 0; }
+
+        .topbar {
+            height: 72px;
+            padding: 0 30px;
+            background: white;
+            border-bottom: 1px solid #e5eaf1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-info { text-align: right; }
+        .user-info strong { display: block; font-size: 14px; }
+        .user-info small { color: #718096; }
+
+        .content {
+            max-width: 1450px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 24px;
+        }
+
+        .heading h1 { margin: 0 0 8px; font-size: 26px; }
+        .heading p { margin: 0; color: #718096; font-size: 14px; }
+
+        .button {
+            display: inline-block;
+            padding: 11px 16px;
+            background: #2459a6;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .button:hover { background: #194782; }
+        .button:disabled { opacity: .6; cursor: wait; }
+
+        .panel {
+            background: white;
+            border: 1px solid #e6eaf0;
+            border-radius: 11px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+
+        .filter {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: end;
+            gap: 14px;
+        }
+
+        .filter label {
+            display: block;
+            margin-bottom: 8px;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        select {
+            min-width: 280px;
+            padding: 12px;
+            border: 1px solid #d6deea;
+            border-radius: 7px;
+            background: white;
+        }
+
+        .table-wrapper { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        th, td {
+            padding: 14px 11px;
+            text-align: left;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        th {
+            color: #64748b;
+            background: #f8fafc;
+            font-size: 12px;
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .uploaded { background: #dbeafe; color: #1e40af; }
+        .extracted { background: #dcfce7; color: #166534; }
+        .failed { background: #fee2e2; color: #991b1b; }
+        .pending { background: #fef3c7; color: #92400e; }
+        .approved { background: #dcfce7; color: #166534; }
+        .rejected { background: #e2e8f0; color: #334155; }
+
+        .action-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .action-links a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .empty {
+            padding: 30px;
+            color: #8490a1;
+            text-align: center;
+        }
+
+        .logout-form { margin-top: 30px; }
+
+        .logout-button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 7px;
+            background: #24466e;
+            color: white;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        @media(max-width: 700px) {
+            .layout { display: block; }
+            .sidebar { width: 100%; padding: 16px; }
+            .brand { margin-bottom: 15px; }
+            .content { padding: 17px; }
+            .topbar { padding: 0 18px; }
+            .heading { align-items: flex-start; flex-direction: column; }
+            select { width: 100%; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">GST <span>INBOX</span></div>
+
+        <div class="nav-label">Workspace</div>
+
+        <a href="/dashboard" class="nav-link">Dashboard</a>
+
+        <a href="/clients/documents/upload" class="nav-link">
+            Upload invoices
+        </a>
+
+        <a href="/clients/documents/inbox" class="nav-link active">
+            Invoice inbox
+        </a>
+
+        <a href="/review/queue" class="nav-link">
+            Review queue
+        </a>
+
+        <form action="/auth/logout-page" method="post"
+              class="logout-form">
+            <button class="logout-button" type="submit">
+                Sign out
+            </button>
+        </form>
+
+    </aside>
+
+
+    <div class="main-area">
+
+        <header class="topbar">
+
+            <strong>GST Invoice Inbox</strong>
+
+            <div class="user-info">
+                <strong>{{ current_user.full_name }}</strong>
+                <small>{{ current_user.email }}</small>
+            </div>
+
+        </header>
+
+
+        <main class="content">
+
+            <div class="heading">
+
+                <div>
+                    <h1>Invoice Inbox</h1>
+                    <p>
+                        View uploaded documents, extract invoice details
+                        and open processed invoices.
+                    </p>
+                </div>
+
+                <a href="/clients/documents/upload" class="button">
+                    + Upload invoices
+                </a>
+
+            </div>
+
+
+            <section class="panel">
+
+                <form class="filter" id="filterForm">
+
+                    <div>
+                        <label for="workspace">Client and financial year</label>
+
+                        <select id="workspace">
+
+                            <option value="">All assigned workspaces</option>
+
+                            {% for client in clients %}
+                                {% for year in client.financial_years %}
+
+                                    <option
+                                        value="{{ client.id }}:{{ year.id }}"
+                                        {% if selected_workspace == client.id|string + ":" + year.id|string %}
+                                            selected
+                                        {% endif %}
+                                    >
+                                        {{ client.name }} — {{ year.label }}
+                                    </option>
+
+                                {% endfor %}
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <button class="button" type="submit">
+                        Apply filter
+                    </button>
+
+                    <a href="/clients/documents/inbox"
+                       class="button"
+                       style="background:#64748b">
+                        Clear
+                    </a>
+
+                </form>
+
+            </section>
+
+
+            <section class="panel">
+
+                <h3>Uploaded documents (latest 100)</h3>
+
+                {% if documents %}
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Document ID</th>
+                                    <th>File name</th>
+                                    <th>Client</th>
+                                    <th>Uploaded</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                {% for document in documents %}
+
+                                    <tr>
+
+                                        <td>#{{ document.id }}</td>
+
+                                        <td>
+                                            {{ document.original_filename }}
+                                        </td>
+
+                                        <td>{{ document.client.name }}</td>
+
+                                        <td>
+                                            {{ document.uploaded_at.strftime("%d %b %Y") }}
+                                        </td>
+
+                                        <td>
+
+                                            {% if document.invoice %}
+
+                                                {% if document.invoice.review_status == "approved" %}
+                                                    <span class="pill approved">APPROVED</span>
+
+                                                {% elif document.invoice.review_status == "rejected" %}
+                                                    <span class="pill rejected">REJECTED</span>
+
+                                                {% elif document.invoice.review_status == "needs_review" %}
+                                                    <span class="pill failed">NEEDS REVIEW</span>
+
+                                                {% else %}
+                                                    <span class="pill pending">PENDING</span>
+                                                {% endif %}
+
+                                            {% elif document.status == "extraction_failed" %}
+                                                <span class="pill failed">EXTRACTION FAILED</span>
+
+                                            {% elif document.status == "extracted" %}
+                                                <span class="pill extracted">EXTRACTED</span>
+
+                                            {% else %}
+                                                <span class="pill uploaded">
+                                                    {{ document.status | replace("_", " ") | upper }}
+                                                </span>
+                                            {% endif %}
+
+                                        </td>
+
+                                        <td>
+
+                                            <div class="action-links">
+
+                                                <a href="/documents/{{ document.id }}/file"
+                                                   target="_blank">
+                                                    View file
+                                                </a>
+
+                                                {% if document.invoice %}
+
+                                                    <a href="/invoices/{{ document.invoice.id }}/page">
+                                                        Open invoice
+                                                    </a>
+
+                                                {% else %}
+
+                                                    <button
+                                                        type="button"
+                                                        class="button extract-button"
+                                                        data-document-id="{{ document.id }}">
+                                                        Extract
+                                                    </button>
+
+                                                {% endif %}
+
+                                            </div>
+
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="empty">
+                        No uploaded documents found.
+                        Upload an invoice to get started.
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<script>
+    document.getElementById("filterForm").addEventListener(
+        "submit",
+        function (event) {
+            event.preventDefault();
+
+            const workspace =
+                document.getElementById("workspace").value;
+
+            if (!workspace) {
+                window.location.href = "/clients/documents/inbox";
+                return;
+            }
+
+            const [clientId, financialYearId] = workspace.split(":");
+
+            window.location.href =
+                `/clients/documents/inbox?client_id=${encodeURIComponent(clientId)}&financial_year_id=${encodeURIComponent(financialYearId)}`;
+        }
+    );
+
+
+    document.querySelectorAll(".extract-button").forEach(button => {
+
+        button.addEventListener("click", async function () {
+
+            const documentId = this.dataset.documentId;
+            this.disabled = true;
+            this.textContent = "Extracting...";
+
+            try {
+                const response = await fetch(
+                    `/documents/${documentId}/extract`,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Accept": "application/json"
+                        }
+                    }
+                );
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    const message =
+                        typeof result.detail === "string"
+                            ? result.detail
+                            : "Invoice extraction failed.";
+
+                    throw new Error(message);
+                }
+
+                if (!result.id) {
+                    throw new Error(
+                        "Extraction response did not contain an invoice ID."
+                    );
+                }
+
+                window.location.href =
+                    `/invoices/${result.id}/page`;
+
+            } catch (error) {
+                alert(error.message || "Something went wrong.");
+                this.disabled = false;
+                this.textContent = "Retry extraction";
+            }
+
+        });
+
+    });
+</script>
+
+</body>
+</html>
